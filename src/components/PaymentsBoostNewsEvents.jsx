@@ -714,13 +714,13 @@ export default function PaymentsBoostNewsEvents({ data }) {
             <img
               src="/images/bonuses-stage.jpg"
               alt="Ufa bonuses and jackpot prizes showcase"
-              className="w-full h-full object-cover object-center opacity-68"
+              className="w-full h-full object-cover object-center opacity-55"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(16,11,28,0.82) 0%, rgba(16,11,28,0.54) 50%, rgba(16,11,28,0.92) 100%)',
+                  'linear-gradient(180deg, rgba(16,11,28,0.92) 0%, rgba(16,11,28,0.74) 50%, rgba(16,11,28,0.95) 100%)',
               }}
             />
           </div>
@@ -754,7 +754,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
                 return (
                   <SpotlightCard
                     key={item.head}
-                    className={`rounded-2xl p-5 backdrop-blur-md flex flex-col hover:-translate-y-0.5 ${
+                    className={`rounded-2xl bg-[#140D26]/94 p-5 backdrop-blur-md flex flex-col hover:-translate-y-0.5 ${
                       idx === 1 ? 'border-coral/45' : ''
                     }`}
                   >

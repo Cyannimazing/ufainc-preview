@@ -32,6 +32,7 @@ import {
   TextWithAnchor,
 } from './Primitives';
 import { InteractiveDonut, CopyPillButton, SpotlightCard, Tilt3D } from './InteractiveCharts';
+import CasinoFlipDeck from './CasinoFlipDeck';
 
 const SLOT_TITLES = [
   {
@@ -418,7 +419,7 @@ export default function SportsCasinoMobileAccount({ data }) {
           <DataTable headers={s10.catHeaders} rows={s10.catRows} caption={s10.h2} />
         </div>
 
-        {/* FULL-BLEED VIBRANT SLOT LOBBY STAGE */}
+        {/* FULL-BLEED VIBRANT SLOT LOBBY STAGE (AAA READABILITY SCRIM MATCHING FIGMA) */}
         <div
           id="slots-lobby"
           className="relative overflow-hidden border-y border-gold/30 py-16 sm:py-20 bg-plum"
@@ -427,13 +428,13 @@ export default function SportsCasinoMobileAccount({ data }) {
             <img
               src="/images/slots-stage.jpg"
               alt="Ufa slot games vibrant golden reels showcase"
-              className="w-full h-full object-cover object-center opacity-68"
+              className="w-full h-full object-cover object-center opacity-55"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(16,11,28,0.82) 0%, rgba(16,11,28,0.52) 50%, rgba(16,11,28,0.88) 100%)',
+                  'linear-gradient(180deg, rgba(16,11,28,0.95) 0%, rgba(16,11,28,0.88) 42%, rgba(16,11,28,0.68) 74%, rgba(16,11,28,0.94) 100%)',
               }}
             />
           </div>
@@ -442,7 +443,7 @@ export default function SportsCasinoMobileAccount({ data }) {
             <h3 data-mask-heading className="text-[24px] sm:text-[28px] font-extrabold text-ink">
               {s10.h3Slots}
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.72] text-muted prose-justified">
+            <p className="mt-3 text-[15px] leading-[1.72] text-ink/85 prose-justified">
               <TextWithAnchor
                 text={s10.slotsIntro}
                 anchor={s10.slotsAnchor}
@@ -457,7 +458,7 @@ export default function SportsCasinoMobileAccount({ data }) {
               {SLOT_TITLES.map((slot) => (
                 <SpotlightCard
                   key={slot.name}
-                  className={`rounded-2xl bg-plum/90 backdrop-blur-md border ${slot.border} p-5 hover:-translate-y-1`}
+                  className={`rounded-2xl bg-[#140D26]/95 backdrop-blur-md border ${slot.border} p-5 hover:-translate-y-1`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -495,28 +496,13 @@ export default function SportsCasinoMobileAccount({ data }) {
                 {s10.liveIntro}
               </p>
 
-              <div
-                data-reveal-grid
-                className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"
-              >
-                {s10.liveItems.map((item) => (
-                  <div key={item.head} className="pt-4 border-t border-coral/45">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[15.5px] font-bold text-goldLight">{item.head}</h4>
-                      <span className="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-coral/15 text-coral border border-coral/35 whitespace-nowrap">
-                        ● LIVE HD
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                      <TextWithAnchor
-                        text={item.desc}
-                        anchor={s10.liveAnchor}
-                        href="#casino"
-                      />
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <CasinoFlipDeck
+                items={s10.liveItems}
+                mode="live"
+                anchor={s10.liveAnchor}
+                anchorHref="#casino"
+                colsClass="grid-cols-1 sm:grid-cols-2 lg:grid-cols-5"
+              />
             </div>
 
             <SectionDivider className="my-14" />
@@ -529,27 +515,11 @@ export default function SportsCasinoMobileAccount({ data }) {
                 {s10.tableIntro}
               </p>
 
-              <div
-                data-reveal-grid
-                className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-              >
-                {s10.tableItems.map((item) => (
-                  <div key={item.head} className="pt-4 border-t border-gold/45">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[15.5px] font-bold text-ink flex items-center gap-1.5">
-                        <Dice5 className="w-4 h-4 text-gold shrink-0" />
-                        <span>{item.head}</span>
-                      </h4>
-                      <span className="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amethystHi text-goldLight border border-hairlineHi whitespace-nowrap">
-                        FAST RNG
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <CasinoFlipDeck
+                items={s10.tableItems}
+                mode="rng"
+                colsClass="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              />
             </div>
 
             <SectionDivider className="my-14" />
