@@ -104,6 +104,7 @@ export function SectionKicker({ icon: Icon, label, tone = 'gold' }) {
       : 'text-gold';
   return (
     <div
+      data-reveal-item
       className={`inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] ${toneClass}`}
     >
       {Icon ? <Icon className="w-3.5 h-3.5 shrink-0" /> : null}
@@ -250,6 +251,7 @@ export function DataTable({
   highlightCol = 0,
   badgeCol = -1,
   dotColors = null,
+  compact = false,
   className = '',
 }) {
   return (
@@ -257,8 +259,12 @@ export function DataTable({
       data-slide-x
       className={`rounded-2xl border border-hairline bg-aubergine/80 overflow-hidden transition-colors duration-300 hover:border-hairlineHi ${className}`}
     >
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[600px]">
+      <div className="overflow-x-auto overflow-y-hidden">
+        <table
+          className={`w-full text-left border-collapse ${
+            compact ? 'min-w-[460px]' : 'min-w-[600px]'
+          }`}
+        >
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
             <tr className="bg-amethyst border-b border-gold/30">
@@ -266,7 +272,9 @@ export function DataTable({
                 <th
                   key={i}
                   scope="col"
-                  className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold whitespace-nowrap"
+                  className={`${
+                    compact ? 'px-3.5 py-3 text-[10px]' : 'px-5 py-3.5 text-[11px]'
+                  } font-semibold uppercase tracking-[0.1em] text-gold`}
                 >
                   {h}
                 </th>
@@ -286,9 +294,11 @@ export function DataTable({
                   return (
                     <td
                       key={cIdx}
-                      className={`px-5 py-3.5 text-[13.5px] sm:text-[14px] leading-[1.6] ${
-                        isStrong ? 'font-semibold text-ink' : 'text-muted'
-                      }`}
+                      className={`${
+                        compact
+                          ? 'px-3.5 py-3 text-[12.5px] leading-[1.55]'
+                          : 'px-5 py-3.5 text-[13.5px] sm:text-[14px] leading-[1.6]'
+                      } ${isStrong ? 'font-semibold text-ink' : 'text-muted'}`}
                     >
                       {dotColor ? (
                         <span className="inline-flex items-center gap-2.5">
@@ -378,7 +388,7 @@ export function PaginatedTable({
       ) : null}
 
       <div className="rounded-2xl border border-hairline bg-aubergine/80 overflow-hidden transition-colors duration-300 hover:border-hairlineHi">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-hidden no-scrollbar">
           <table className="w-full text-left border-collapse min-w-[600px]">
             <thead>
               <tr className="bg-amethyst border-b border-gold/30">
@@ -395,7 +405,7 @@ export function PaginatedTable({
             </thead>
             <tbody
               key={`${activeFilter}-${safePage}`}
-              className="divide-y divide-hairline/75 animate-panel-in"
+              className="divide-y divide-hairline/75 animate-fade-in"
             >
               {pageRows.length > 0 ? (
                 pageRows.map((row, rIdx) => (

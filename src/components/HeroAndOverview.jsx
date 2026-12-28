@@ -1,18 +1,15 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Trophy,
   Zap,
   Globe,
   Clock,
   ArrowRight,
-  Menu,
-  X,
   Crown,
   Sparkles,
   Radio,
-  Check,
 } from 'lucide-react';
 import {
   ReadMoreClamp,
@@ -22,6 +19,8 @@ import {
   KpiTooltipTile,
   DataTable,
 } from './Primitives';
+import InteractiveNavAndChrome from './InteractiveNavAndChrome';
+import { SpotlightCard } from './InteractiveCharts';
 
 const NAV_ANCHORS = [
   { label: 'Overview', href: '#what-is-ufa' },
@@ -79,29 +78,7 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function HeroAndOverview({ data }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState('EN');
-  const [activeJump, setActiveJump] = useState('#what-is-ufa');
-  const langRef = useRef(null);
-
-  useEffect(() => {
-    const onDoc = (e) => {
-      if (langRef.current && !langRef.current.contains(e.target)) setLangMenuOpen(false);
-    };
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setLangMenuOpen(false);
-        setMobileMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onDoc);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDoc);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, []);
+  const [activeSection, setActiveSection] = useState('what-is-ufa');
 
   const kpiIcons = [Trophy, Zap, Globe, Clock];
   const kpiAccents = ['gold', 'coral', 'gold', 'gold'];
@@ -115,129 +92,10 @@ export default function HeroAndOverview({ data }) {
 
   return (
     <>
-      {/* TIER 0: OBSIDIAN STICKY HEADER */}
-      <header className="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-hairline">
-        <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12 h-[74px] flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center shrink-0 focus:outline-none">
-            <img
-              src="/images/ufa-logo.png"
-              alt="Ufa official gold logo"
-              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 hover:scale-[1.03]"
-            />
-          </a>
-
-          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-6">
-            {NAV_ANCHORS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-[13.5px] font-medium text-muted hover:text-gold transition-colors duration-200 whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider text-coral bg-coral/10 border border-coral/35">
-              18+
-            </span>
-
-            {/* Custom Smooth IN & OUT Animated 14-Language Popover */}
-            <div ref={langRef} className="relative">
-              <button
-                type="button"
-                onClick={() => setLangMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold text-ink bg-amethyst border border-hairline hover:border-gold/55 transition-all duration-200"
-                aria-expanded={langMenuOpen}
-                aria-label="Select interface language"
-              >
-                <Globe className="w-3.5 h-3.5 text-gold" />
-                <span>{selectedLang} · 14</span>
-              </button>
-
-              <div
-                className={`absolute right-0 mt-2 w-52 max-h-72 overflow-y-auto rounded-xl bg-obsidian/95 backdrop-blur-md border border-gold/35 shadow-2xl shadow-black/75 p-1.5 z-50 origin-top-right transition-all duration-200 ease-out ${
-                  langMenuOpen
-                    ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
-                    : 'opacity-0 scale-95 -translate-y-1.5 pointer-events-none'
-                }`}
-              >
-                <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold border-b border-hairline mb-1">
-                  14 Languages + Filipino
-                </div>
-                {LANGUAGES_LIST.map((lang) => {
-                  const code = lang.split(' ')[0];
-                  const active = selectedLang === code;
-                  return (
-                    <button
-                      key={lang}
-                      type="button"
-                      onClick={() => {
-                        setSelectedLang(code);
-                        setLangMenuOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12.5px] transition-colors ${
-                        active
-                          ? 'bg-gold/15 text-gold font-semibold'
-                          : 'text-muted hover:bg-amethyst hover:text-ink'
-                      }`}
-                    >
-                      <span>{lang}</span>
-                      {active ? <Check className="w-3.5 h-3.5 text-gold" /> : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <a
-              href="#register"
-              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-[13px] font-semibold text-ink bg-amethyst border border-hairlineHi hover:border-gold/60 transition-all duration-200"
-            >
-              Log In
-            </a>
-
-            <a
-              href="#register"
-              className="inline-flex items-center px-4 sm:px-5 py-2 rounded-full text-[13px] font-bold text-obsidian bg-gold-metallic hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-gold/20"
-            >
-              Register
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-amethyst border border-hairline text-ink hover:border-gold/60 transition-colors"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Smooth CSS-Grid Animated Mobile Navigation Drawer */}
-        <div
-          className={`xl:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-            mobileMenuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-          }`}
-        >
-          <div className="overflow-hidden border-t border-hairline/70 bg-obsidian">
-            <div className="px-5 py-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {NAV_ANCHORS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl bg-amethyst/70 border border-hairline text-[13.5px] font-medium text-muted hover:text-gold hover:border-gold/50 transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </header>
+      <InteractiveNavAndChrome
+        activeSection={activeSection}
+        onActiveChange={setActiveSection}
+      />
 
       {/* FULL-BLEED TWILIGHT STADIUM HERO */}
       <section id="top" className="relative overflow-hidden bg-plum border-b border-hairline">
@@ -245,13 +103,13 @@ export default function HeroAndOverview({ data }) {
           <img
             src="/images/hero-stadium.jpg"
             alt="Ufa twilight football stadium arena"
-            className="w-full h-full object-cover object-center opacity-55"
+            className="w-full h-full object-cover object-center opacity-75"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(96deg, rgba(16,11,28,0.97) 0%, rgba(16,11,28,0.88) 48%, rgba(16,11,28,0.62) 78%, rgba(16,11,28,0.92) 100%)',
+                'linear-gradient(96deg, rgba(16,11,28,0.92) 0%, rgba(16,11,28,0.78) 46%, rgba(16,11,28,0.38) 76%, rgba(16,11,28,0.82) 100%)',
             }}
           />
           <div
@@ -316,9 +174,9 @@ export default function HeroAndOverview({ data }) {
               </div>
             </div>
 
-            {/* Hero Right Bento Deck */}
+            {/* Hero Right Bento Deck with Cursor-Following Gold Spotlight */}
             <div data-hero-bento className="lg:col-span-5 flex flex-col gap-4">
-              <div className="surface-card rounded-2xl p-5 backdrop-blur-md">
+              <SpotlightCard className="rounded-2xl p-5 backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-hairline">
                   <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-coral">
                     <Radio className="w-3.5 h-3.5" />
@@ -350,13 +208,11 @@ export default function HeroAndOverview({ data }) {
                     </a>
                   ))}
                 </div>
-              </div>
+              </SpotlightCard>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a
-                  href="#bet-boost"
-                  className="surface-card-gold rounded-2xl p-4 hover:-translate-y-0.5"
-                >
+                <a href="#bet-boost" className="block group">
+                  <SpotlightCard gold className="rounded-2xl p-4 h-full group-hover:-translate-y-0.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-gold">
                       BET BOOST · 3 PICKS
@@ -371,12 +227,11 @@ export default function HeroAndOverview({ data }) {
                   <p className="mt-1 text-[12px] text-muted leading-snug">
                     10 baht stake × 7.56 boosted odds (vs. 64.60 baht standard).
                   </p>
+                  </SpotlightCard>
                 </a>
 
-                <a
-                  href="#deposits"
-                  className="surface-card rounded-2xl p-4 hover:-translate-y-0.5"
-                >
+                <a href="#deposits" className="block group">
+                  <SpotlightCard className="rounded-2xl p-4 h-full group-hover:-translate-y-0.5">
                   <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-gold">
                     VERIFIED PAYOUT RAIL
                   </div>
@@ -396,6 +251,7 @@ export default function HeroAndOverview({ data }) {
                       </span>
                     ))}
                   </div>
+                  </SpotlightCard>
                 </a>
               </div>
             </div>
@@ -424,12 +280,12 @@ export default function HeroAndOverview({ data }) {
         <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12 py-4">
           <MirageScrollTrack fadeFrom="#100B1C">
             {JUMP_TABS.map((tab) => {
-              const active = activeJump === tab.href;
+              const active = `#${activeSection}` === tab.href;
               return (
                 <a
                   key={tab.href}
                   href={tab.href}
-                  onClick={() => setActiveJump(tab.href)}
+                  onClick={() => setActiveSection(tab.href.slice(1))}
                   className={`shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
                       ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/20'
@@ -542,34 +398,41 @@ export default function HeroAndOverview({ data }) {
       </section>
 
       {/* FULL-BLEED VIP SKYBOX STAGE */}
-      <section className="relative overflow-hidden bg-aubergine border-y border-hairline py-16 sm:py-20">
+      <section
+        id="vip-conditions"
+        className="relative overflow-hidden bg-aubergine border-y border-hairline py-16 sm:py-20"
+      >
         <div data-parallax-bg className="absolute inset-0 pointer-events-none">
           <img
             src="/images/vip-skybox.jpg"
             alt="Ufa VIP account private lounge backdrop"
-            className="w-full h-full object-cover object-center opacity-30"
+            className="w-full h-full object-cover object-center opacity-70"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(105deg, rgba(22,15,41,0.96) 0%, rgba(22,15,41,0.84) 55%, rgba(16,11,28,0.95) 100%)',
+                'linear-gradient(105deg, rgba(22,15,41,0.82) 0%, rgba(22,15,41,0.52) 52%, rgba(16,11,28,0.82) 100%)',
             }}
           />
         </div>
 
         <div className="relative max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div data-slide-x="left" className="lg:col-span-5">
-              <SectionKicker icon={Crown} label="VIP ACCOUNT CONDITIONS" />
-              <h3 className="mt-3 text-[24px] sm:text-[30px] font-extrabold tracking-tight text-ink">
-                {s1.h3Vip}
-              </h3>
-              <p className="mt-3.5 text-[15px] leading-[1.7] text-muted prose-justified">
-                {s1.vipIntro}
-              </p>
+          {/* EXACT 1-TO-1 FIGMA VIP HEADER FULL-WIDTH ON TOP + CENTERED FOIL PASS LEFT | 2x3 CONDITIONS RIGHT */}
+          <div className="max-w-4xl">
+            <SectionKicker icon={Crown} label="VIP ACCOUNT CONDITIONS" />
+            <h3
+              data-mask-heading
+              className="mt-3 text-[24px] sm:text-[32px] font-extrabold tracking-tight text-ink"
+            >
+              {s1.h3Vip}
+            </h3>
+            <ReadMoreClamp text={s1.vipIntro} className="mt-3.5" />
+          </div>
 
-              <div className="mt-7 rounded-2xl p-6 border border-gold/45 bg-gradient-to-br from-[#291C4A] via-[#1B1134] to-[#0E091A] shadow-2xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1">
+          <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div data-slide-x="left" className="lg:col-span-5">
+              <div className="foil-shimmer rounded-2xl p-6 border border-gold/45 bg-gradient-to-br from-[#291C4A] via-[#1B1134] to-[#0E091A] shadow-2xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1">
                 <div className="flex items-center justify-between gap-3">
                   <img
                     src="/images/ufa-logo.png"

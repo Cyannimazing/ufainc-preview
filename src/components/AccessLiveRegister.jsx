@@ -26,6 +26,7 @@ import {
   PaginatedTable,
   TextWithAnchor,
 } from './Primitives';
+import { InteractiveDonut, CopyPillButton } from './InteractiveCharts';
 
 const LANG_CHIPS = [
   'TH Thai',
@@ -46,11 +47,11 @@ const LANG_CHIPS = [
 ];
 
 const LANG_DONUT_SEGS = [
-  { label: 'Southeast Asia', val: 6, color: '#E5BA5A' },
-  { label: 'Europe', val: 4, color: '#634A99' },
-  { label: 'East Asia', val: 3, color: '#FF4B6E' },
-  { label: 'Thai (Primary)', val: 1, color: '#F6DC8C' },
-  { label: 'English', val: 1, color: '#9A7228' },
+  { label: 'Southeast Asia', shortLabel: 'SE ASIA', val: 6, color: '#E5BA5A', cardIdx: 2 },
+  { label: 'Europe', shortLabel: 'EUROPE', val: 4, color: '#634A99', cardIdx: 4 },
+  { label: 'East Asia', shortLabel: 'EAST ASIA', val: 3, color: '#FF4B6E', cardIdx: 3 },
+  { label: 'Thai (Primary)', shortLabel: 'THAI', val: 1, color: '#F6DC8C', cardIdx: 0 },
+  { label: 'English', shortLabel: 'ENGLISH', val: 1, color: '#9A7228', cardIdx: 1 },
 ];
 
 const LANG_CARD_COUNTS = [
@@ -61,63 +62,10 @@ const LANG_CARD_COUNTS = [
   '4 LANGUAGES',
 ];
 
-function LanguageDonutSvg() {
-  const size = 140;
-  const strokeW = 16;
-  const r = (size - strokeW) / 2;
-  const circ = 2 * Math.PI * r;
-  const total = 15;
-  let acc = 0;
-
-  return (
-    <div className="relative w-[140px] h-[140px] shrink-0 flex items-center justify-center">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke="#2E214D"
-          strokeWidth={strokeW}
-          opacity="0.45"
-        />
-        {LANG_DONUT_SEGS.map((seg) => {
-          const len = (seg.val / total) * circ - 3;
-          const offset = -acc;
-          acc += (seg.val / total) * circ;
-          return (
-            <circle
-              key={seg.label}
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={strokeW}
-              strokeDasharray={`${Math.max(4, len)} ${circ}`}
-              strokeDashoffset={offset}
-            />
-          );
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span
-          data-count-to="15"
-          className="text-[28px] font-extrabold leading-none text-ink"
-        >
-          15
-        </span>
-        <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-gold">
-          LANGUAGES
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export default function AccessLiveRegister({ data }) {
   const { s2, s3, s4 } = data;
   const [selectedLangChip, setSelectedLangChip] = useState('TH Thai');
+  const [activeLangSlice, setActiveLangSlice] = useState(null);
 
   const allLiveRows = [...s3.liveRowsP1, ...s3.liveRowsP2];
   const featuredLiveCards = [
@@ -196,7 +144,7 @@ export default function AccessLiveRegister({ data }) {
         </div>
 
         {/* PART B: EXACT 1-TO-1 FULL-BLEED OFFICIAL DOMAIN SPOTLIGHT STRIP (OBSIDIAN · ZERO BOX-IN-BOX!) */}
-        <div className="bg-obsidian border-y border-gold/35 py-14">
+        <div id="official-address" className="bg-obsidian border-y border-gold/35 py-14">
           <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left: H3 + 3-line Clamped Read more + Single Ultra-Clean Spotlight Pill */}
@@ -217,9 +165,7 @@ export default function AccessLiveRegister({ data }) {
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-gold/15 text-goldLight border border-gold/45">
                       EXACT OFFICIAL DOMAIN
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-coral/15 text-coral border border-coral/45">
-                      18+ VERIFIED
-                    </span>
+                    <CopyPillButton value="https://ufainc." label="Copy" />
                   </div>
                 </div>
               </div>
@@ -338,9 +284,7 @@ export default function AccessLiveRegister({ data }) {
                     />
                     <h4 className="text-[14.5px] font-bold text-ink">{item.head}</h4>
                   </div>
-                  <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                    {item.desc}
-                  </p>
+                  <ReadMoreClamp text={item.desc} className="mt-2" />
                 </div>
               );
             })}
@@ -349,7 +293,7 @@ export default function AccessLiveRegister({ data }) {
       </section>
 
       {/* SECTION 02B: APPLE-STYLE 3-COLUMN EQUAL-HEIGHT MOBILE APP CENTERPIECE & 7-STEP INSTALLATION */}
-      <section className="bg-plum border-b border-hairline py-16 sm:py-20">
+      <section id="app-showcase" className="bg-plum border-b border-hairline py-16 sm:py-20">
         <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
           <SectionKicker icon={Smartphone} label="OFFICIAL ANDROID & IOS APPLICATION" />
 
@@ -453,28 +397,67 @@ export default function AccessLiveRegister({ data }) {
             <h3 data-mask-heading className="text-[22px] sm:text-[26px] font-bold text-ink">
               {s2.h3AppDownload}
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.72] text-muted prose-justified">
-              {s2.appDownloadIntro}
-            </p>
+            <ReadMoreClamp text={s2.appDownloadIntro} className="mt-3" />
 
-            <div
-              data-reveal-grid
-              className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-7"
-            >
-              {s2.appDownloadSteps.map((step, i) => (
+            {/* EXACT 1-TO-1 FIGMA CONNECTED 7-STEP TIMELINE: Row 1 (01-04) + Full-Width Row 2 (05-07) with ZERO blank 4th column! */}
+            <div className="mt-9 space-y-8">
+              <div
+                data-reveal-grid
+                className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+              >
                 <div
-                  key={step.num}
-                  className={`pt-4 border-t ${i < 4 ? 'border-gold/45' : 'border-coral/45'}`}
-                >
-                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
-                    STEP {step.num}
+                  aria-hidden="true"
+                  className="hidden lg:block absolute top-4 left-4 right-4 h-px bg-gradient-to-r from-gold/70 via-gold/40 to-gold/20"
+                />
+                {s2.appDownloadSteps.slice(0, 4).map((step, i) => (
+                  <div key={step.num} className="relative flex flex-col">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span
+                        className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-[11.5px] font-bold ${
+                          i === 0
+                            ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/25'
+                            : 'bg-amethystHi border border-gold/50 text-gold'
+                        }`}
+                      >
+                        {step.num}
+                      </span>
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
+                        STEP {step.num}
+                      </span>
+                    </div>
+                    <h4 className="text-[15.5px] font-bold text-ink">{step.head}</h4>
+                    <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
+                      {step.desc}
+                    </p>
                   </div>
-                  <h4 className="mt-1.5 text-[15px] font-bold text-ink">{step.head}</h4>
-                  <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
+
+              <div
+                data-reveal-grid
+                className="relative grid grid-cols-1 sm:grid-cols-3 gap-6"
+              >
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute top-4 left-4 right-4 h-px bg-gradient-to-r from-coral/60 via-gold/45 to-gold/20"
+                />
+                {s2.appDownloadSteps.slice(4, 7).map((step) => (
+                  <div key={step.num} className="relative flex flex-col">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="relative z-10 w-8 h-8 rounded-full bg-amethystHi border border-coral/50 text-coral flex items-center justify-center text-[11.5px] font-bold">
+                        {step.num}
+                      </span>
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-coral">
+                        STEP {step.num}
+                      </span>
+                    </div>
+                    <h4 className="text-[15.5px] font-bold text-ink">{step.head}</h4>
+                    <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
+                      {step.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -760,8 +743,10 @@ export default function AccessLiveRegister({ data }) {
 
           <SectionDivider className="my-14" />
 
-          {/* H3: Which Languages does Ufa Support? - EXACT 1-TO-1 FIGMA FLUSH DONUT DASHBOARD */}
-          <SectionKicker icon={Languages} label="14 INTERFACE LANGUAGES + FILIPINO" />
+          {/* H3: Which Languages does Ufa Support? - EXACT 1-TO-1 FIGMA INTERACTIVE FLUSH DONUT DASHBOARD */}
+          <div id="languages">
+            <SectionKicker icon={Languages} label="14 INTERFACE LANGUAGES + FILIPINO" />
+          </div>
           <h3 data-mask-heading className="mt-2 text-[22px] sm:text-[26px] font-bold text-ink">
             {s4.h3Lang}
           </h3>
@@ -795,26 +780,48 @@ export default function AccessLiveRegister({ data }) {
               data-slide-x="left"
               className="lg:col-span-4 surface-card-gold rounded-2xl p-6 flex flex-col items-center justify-between gap-5"
             >
-              <LanguageDonutSvg />
-              <div className="w-full space-y-2.5">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
-                  REGIONAL COVERAGE
+              <InteractiveDonut
+                segments={LANG_DONUT_SEGS}
+                totalValue="15"
+                totalLabel="LANGUAGES"
+                size={140}
+                strokeW={16}
+                activeIndex={activeLangSlice}
+                onHoverIndex={setActiveLangSlice}
+              />
+              <div className="w-full space-y-2">
+                <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
+                  <span>REGIONAL COVERAGE</span>
+                  <span className="text-[9.5px] text-dim font-medium normal-case">
+                    Hover slice
+                  </span>
                 </div>
-                {LANG_DONUT_SEGS.map((seg) => (
-                  <div
-                    key={seg.label}
-                    className="flex items-center justify-between text-[13px]"
-                  >
-                    <span className="inline-flex items-center gap-2 text-muted">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: seg.color }}
-                      />
-                      <span>{seg.label}</span>
-                    </span>
-                    <span className="font-bold text-ink">{seg.val}</span>
-                  </div>
-                ))}
+                {LANG_DONUT_SEGS.map((seg, idx) => {
+                  const isAct = activeLangSlice === idx;
+                  return (
+                    <button
+                      key={seg.label}
+                      type="button"
+                      onMouseEnter={() => setActiveLangSlice(idx)}
+                      onMouseLeave={() => setActiveLangSlice(null)}
+                      onClick={() => setActiveLangSlice(isAct ? null : idx)}
+                      className={`w-full flex items-center justify-between text-[13px] px-2 py-1 rounded-lg transition-all duration-200 ${
+                        isAct ? 'bg-obsidian/85 text-goldLight' : 'hover:bg-obsidian/45'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 text-muted">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: seg.color }}
+                        />
+                        <span className={isAct ? 'text-ink font-semibold' : ''}>
+                          {seg.label}
+                        </span>
+                      </span>
+                      <span className="font-bold text-ink">{seg.val}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -823,40 +830,59 @@ export default function AccessLiveRegister({ data }) {
                 data-reveal-grid
                 className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1"
               >
-                {s4.langs.slice(0, 3).map((group, i) => (
-                  <div
-                    key={group.head}
-                    className="surface-card rounded-2xl p-5 flex flex-col"
-                  >
-                    <span className="self-start px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-obsidian border border-gold/45 text-gold">
-                      {LANG_CARD_COUNTS[i]}
-                    </span>
-                    <h4 className="mt-2.5 text-[15.5px] font-bold text-ink">{group.head}</h4>
-                    <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
-                      {group.desc}
-                    </p>
-                  </div>
-                ))}
+                {s4.langs.slice(0, 3).map((group, i) => {
+                  const linked =
+                    activeLangSlice !== null &&
+                    LANG_DONUT_SEGS[activeLangSlice]?.cardIdx === i;
+                  return (
+                    <div
+                      key={group.head}
+                      className={`rounded-2xl p-5 flex flex-col transition-all duration-250 ${
+                        linked
+                          ? 'surface-card-gold -translate-y-0.5 shadow-lg shadow-gold/15'
+                          : 'surface-card'
+                      }`}
+                    >
+                      <span className="self-start px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-obsidian border border-gold/45 text-gold">
+                        {LANG_CARD_COUNTS[i]}
+                      </span>
+                      <h4 className="mt-2.5 text-[15.5px] font-bold text-ink">{group.head}</h4>
+                      <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
+                        {group.desc}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
 
               <div
                 data-reveal-grid
                 className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1"
               >
-                {s4.langs.slice(3, 5).map((group, idx) => (
-                  <div
-                    key={group.head}
-                    className="surface-card rounded-2xl p-5 flex flex-col"
-                  >
-                    <span className="self-start px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-obsidian border border-gold/45 text-gold">
-                      {LANG_CARD_COUNTS[idx + 3]}
-                    </span>
-                    <h4 className="mt-2.5 text-[15.5px] font-bold text-ink">{group.head}</h4>
-                    <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
-                      {group.desc}
-                    </p>
-                  </div>
-                ))}
+                {s4.langs.slice(3, 5).map((group, idx) => {
+                  const cardIndex = idx + 3;
+                  const linked =
+                    activeLangSlice !== null &&
+                    LANG_DONUT_SEGS[activeLangSlice]?.cardIdx === cardIndex;
+                  return (
+                    <div
+                      key={group.head}
+                      className={`rounded-2xl p-5 flex flex-col transition-all duration-250 ${
+                        linked
+                          ? 'surface-card-gold -translate-y-0.5 shadow-lg shadow-gold/15'
+                          : 'surface-card'
+                      }`}
+                    >
+                      <span className="self-start px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-obsidian border border-gold/45 text-gold">
+                        {LANG_CARD_COUNTS[cardIndex]}
+                      </span>
+                      <h4 className="mt-2.5 text-[15.5px] font-bold text-ink">{group.head}</h4>
+                      <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
+                        {group.desc}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

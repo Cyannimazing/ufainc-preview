@@ -19,6 +19,7 @@ import {
   DataTable,
   PaginatedTable,
 } from './Primitives';
+import { InteractiveDonut, SpotlightCard } from './InteractiveCharts';
 
 const TRENDING_SCORES = [
   { tag: 'BOXING DAY HEADLINE', score: 'MCI 2 - 1 NEW' },
@@ -39,72 +40,41 @@ const BONUS_BADGES = [
 const STAKE_PRESETS = [10, 100, 1000, 20000];
 
 const OUTCOME_SEGS = [
-  { label: '6 Away Wins (Leading)', val: 6, color: '#FF4B6E' },
-  { label: '2 Draws', val: 2, color: '#634A99' },
-  { label: '1 Home Win', val: 1, color: '#E5BA5A' },
+  { label: '6 Away Wins (Leading)', shortLabel: 'AWAY WINS', val: 6, color: '#FF4B6E', pct: '66.67%' },
+  { label: '2 Draws', shortLabel: 'DRAWS', val: 2, color: '#634A99', pct: '22.22%' },
+  { label: '1 Home Win', shortLabel: 'HOME WIN', val: 1, color: '#E5BA5A', pct: '11.11%' },
 ];
 
-function OutcomesDonutSvg() {
-  const size = 100;
-  const strokeW = 12;
-  const r = (size - strokeW) / 2;
-  const circ = 2 * Math.PI * r;
-  const total = 9;
-  let acc = 0;
-
-  return (
-    <div className="relative w-[100px] h-[100px] shrink-0 flex items-center justify-center">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke="#2E214D"
-          strokeWidth={strokeW}
-          opacity="0.45"
-        />
-        {OUTCOME_SEGS.map((seg) => {
-          const len = (seg.val / total) * circ - 3;
-          const offset = -acc;
-          acc += (seg.val / total) * circ;
-          return (
-            <circle
-              key={seg.label}
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={strokeW}
-              strokeDasharray={`${Math.max(4, len)} ${circ}`}
-              strokeDashoffset={offset}
-            />
-          );
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span data-count-to="9" className="text-[22px] font-extrabold leading-none text-ink">
-          9
-        </span>
-        <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-gold">
-          MATCHES
-        </span>
-      </div>
-    </div>
-  );
-}
+const BOOST_PICKS = [
+  { id: 0, p: 'PICK 1', boost: 2.1, std: 2.0 },
+  { id: 1, p: 'PICK 2', boost: 1.8, std: 1.7 },
+  { id: 2, p: 'PICK 3', boost: 2.0, std: 1.9 },
+];
 
 export default function PaymentsBoostNewsEvents({ data }) {
   const { s5, s6, s7, s8 } = data;
-  // Custom interactive Bet Boost stake control (ZERO ugly native white browser spinner!)
+  // Interactive Bet Boost stake + clickable 1-3 pick toggle (100% doc worked example numbers!)
   const [stake, setStake] = useState(10);
+  const [activePicks, setActivePicks] = useState([true, true, true]);
+  const [activeOutcome, setActiveOutcome] = useState(null);
+
   const clampedStake = Number.isFinite(stake) ? Math.min(20000, Math.max(10, stake)) : 10;
-  const stdCombined = 2.0 * 1.7 * 1.9; // 6.46 exact doc
-  const boostCombined = 2.1 * 1.8 * 2.0; // 7.56 exact doc
+  const selectedPicks = BOOST_PICKS.filter((_, idx) => activePicks[idx]);
+  const stdCombined = selectedPicks.reduce((a, p) => a * p.std, 1);
+  const boostCombined = selectedPicks.reduce((a, p) => a * p.boost, 1);
   const stdReturn = (clampedStake * stdCombined).toFixed(2);
   const boostReturn = (clampedStake * boostCombined).toFixed(2);
   const boostDelta = (clampedStake * (boostCombined - stdCombined)).toFixed(2);
+  const stdBarPct = Math.round((stdCombined / boostCombined) * 100);
+
+  const togglePick = (idx) => {
+    setActivePicks((prev) => {
+      const next = [...prev];
+      next[idx] = !next[idx];
+      if (!next.some(Boolean)) return prev; // Keep at least 1 pick active (doc: 1 to 12 selections)
+      return next;
+    });
+  };
 
   const stepStake = (delta) => {
     setStake((prev) => {
@@ -237,6 +207,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
                 headers={s5.condHeaders}
                 rows={s5.condRows}
                 caption={s5.h3Cond}
+                compact
                 className="mt-6"
               />
 
@@ -291,13 +262,13 @@ export default function PaymentsBoostNewsEvents({ data }) {
             <img
               src="/images/bet-boost.jpg"
               alt="Ufa Football Bet Boost metallic stadium stage"
-              className="w-full h-full object-cover object-right opacity-65"
+              className="absolute right-0 top-1/2 -translate-y-1/2 h-[112%] w-auto max-w-[54%] object-contain object-right opacity-90"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(95deg, rgba(16,11,28,0.98) 0%, rgba(16,11,28,0.92) 54%, rgba(16,11,28,0.42) 100%)',
+                  'linear-gradient(92deg, rgba(16,11,28,1) 0%, rgba(16,11,28,0.95) 48%, rgba(16,11,28,0.28) 72%, rgba(16,11,28,0.05) 100%)',
               }}
             />
           </div>
@@ -319,72 +290,66 @@ export default function PaymentsBoostNewsEvents({ data }) {
 
               {/* Custom Sleek Bet Boost Equation Row (Exact Figma layout + Custom −/+ Stepper, ZERO ugly white spinner!) */}
               <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                {/* Custom Dark-Plum & Gold Stake Stepper */}
-                <div className="flex-1 rounded-xl bg-amethyst/90 border border-gold/45 p-3 text-center">
+                {/* Clean Figma-Matched Dark-Plum & Gold Stake Stepper */}
+                <div className="flex-1 rounded-xl bg-amethyst/90 border border-gold/45 p-3.5 text-center flex flex-col justify-center">
                   <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-gold">
                     STAKE
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between gap-1 bg-obsidian rounded-lg border border-hairlineHi px-1.5 py-1">
+                  <div className="mt-1.5 flex items-center justify-center gap-2">
                     <button
                       type="button"
                       onClick={() => stepStake(-10)}
                       aria-label="Decrease stake"
-                      className="w-6 h-6 rounded-md bg-amethystHi text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"
+                      className="w-6 h-6 rounded-md bg-obsidian border border-hairlineHi text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <span className="text-[17px] font-extrabold text-ink px-1">
+                    <span className="text-[19px] font-extrabold text-ink min-w-[44px]">
                       {clampedStake.toLocaleString('en-US')}฿
                     </span>
                     <button
                       type="button"
                       onClick={() => stepStake(10)}
                       aria-label="Increase stake"
-                      className="w-6 h-6 rounded-md bg-amethystHi text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"
+                      className="w-6 h-6 rounded-md bg-obsidian border border-hairlineHi text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
                   </div>
-                  <div className="mt-1.5 flex items-center justify-center gap-1">
-                    {STAKE_PRESETS.map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => setStake(p)}
-                        className={`px-1.5 py-0.5 rounded text-[9.5px] font-semibold transition-colors ${
-                          clampedStake === p
-                            ? 'bg-gold text-obsidian'
-                            : 'bg-obsidian/80 text-dim hover:text-goldLight'
-                        }`}
-                      >
-                        {p >= 1000 ? `${p / 1000}k` : p}฿
-                      </button>
-                    ))}
-                  </div>
+                  <div className="mt-1 text-[11px] text-dim">Min 10 baht</div>
                 </div>
 
                 <span className="hidden sm:inline text-coral font-bold text-lg">×</span>
 
-                {[
-                  { p: 'PICK 1', boost: '2.10', std: 'Std 2.00' },
-                  { p: 'PICK 2', boost: '1.80', std: 'Std 1.70' },
-                  { p: 'PICK 3', boost: '2.00', std: 'Std 1.90' },
-                ].map((pick, idx) => (
-                  <React.Fragment key={pick.p}>
-                    <div className="flex-1 rounded-xl bg-amethyst/85 border border-hairlineHi p-3.5 text-center flex flex-col justify-center">
-                      <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-dim">
-                        {pick.p}
-                      </div>
-                      <div className="mt-1 text-[20px] font-extrabold text-ink">
-                        {pick.boost}
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-dim">{pick.std}</div>
-                    </div>
-                    {idx < 2 ? (
-                      <span className="hidden sm:inline text-coral font-bold text-lg">×</span>
-                    ) : null}
-                  </React.Fragment>
-                ))}
+                {BOOST_PICKS.map((pick, idx) => {
+                  const isOn = activePicks[idx];
+                  return (
+                    <React.Fragment key={pick.p}>
+                      <button
+                        type="button"
+                        onClick={() => togglePick(idx)}
+                        className={`flex-1 rounded-xl p-3.5 text-center flex flex-col justify-center border transition-all duration-200 ${
+                          isOn
+                            ? 'bg-amethyst/90 border-gold/45 hover:border-gold shadow-md shadow-black/30'
+                            : 'bg-obsidian/55 border-hairline opacity-45 hover:opacity-75'
+                        }`}
+                      >
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-dim">
+                          {pick.p}
+                        </div>
+                        <div className="mt-1 text-[20px] font-extrabold text-ink">
+                          {pick.boost.toFixed(2)}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-dim">
+                          Std {pick.std.toFixed(2)}
+                        </div>
+                      </button>
+                      {idx < 2 ? (
+                        <span className="hidden sm:inline text-coral font-bold text-lg">×</span>
+                      ) : null}
+                    </React.Fragment>
+                  );
+                })}
 
                 <span className="hidden sm:inline text-gold font-bold text-lg">=</span>
 
@@ -436,7 +401,8 @@ export default function PaymentsBoostNewsEvents({ data }) {
                   <div className="h-2 rounded-full bg-amethyst overflow-hidden">
                     <div
                       data-bar-fill
-                      className="h-full rounded-full bg-[#634A99] w-[85%]"
+                      className="h-full rounded-full bg-[#634A99] transition-[width] duration-300 ease-out"
+                      style={{ width: `${stdBarPct}%` }}
                     />
                   </div>
                   <div className="h-2 rounded-full bg-amethyst overflow-hidden">
@@ -506,13 +472,13 @@ export default function PaymentsBoostNewsEvents({ data }) {
             <img
               src="/images/football-news.jpg"
               alt="Ufa football news matchday celebration"
-              className="w-full h-full object-cover object-center opacity-40"
+              className="w-full h-full object-cover object-center opacity-70"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(100deg, rgba(16,11,28,0.97) 0%, rgba(16,11,28,0.85) 55%, rgba(16,11,28,0.95) 100%)',
+                  'linear-gradient(100deg, rgba(16,11,28,0.88) 0%, rgba(16,11,28,0.58) 55%, rgba(16,11,28,0.84) 100%)',
               }}
             />
           </div>
@@ -599,43 +565,60 @@ export default function PaymentsBoostNewsEvents({ data }) {
             {s7.finishedIntro}
           </p>
 
-          {/* EXACT 1-TO-1 FIGMA: 9-Match Outcomes Donut + 100% Stacked Bar + 32 Goals & BHA 4-0 FUL */}
+          {/* EXACT 1-TO-1 FIGMA: Interactive 9-Match Outcomes Donut + 100% Stacked Bar */}
           <div
             data-slide-x
             className="mt-6 surface-card rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row items-center gap-6 lg:gap-8"
           >
-            <OutcomesDonutSvg />
+            <InteractiveDonut
+              segments={OUTCOME_SEGS}
+              totalValue="9"
+              totalLabel="MATCHES"
+              size={104}
+              strokeW={12}
+              activeIndex={activeOutcome}
+              onHoverIndex={setActiveOutcome}
+            />
 
             <div className="flex-1 w-full">
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
                 RESULT DISTRIBUTION ACROSS 9 FINISHED MATCHES (DEC 2026)
               </div>
               <div className="mt-3 h-3.5 rounded-full bg-obsidian overflow-hidden flex gap-0.5">
-                <div
-                  data-bar-fill
-                  className="h-full bg-coral rounded-l-full"
-                  style={{ width: '66.67%' }}
-                />
-                <div
-                  data-bar-fill
-                  className="h-full bg-[#634A99]"
-                  style={{ width: '22.22%' }}
-                />
-                <div
-                  data-bar-fill
-                  className="h-full bg-gold rounded-r-full"
-                  style={{ width: '11.11%' }}
-                />
+                {OUTCOME_SEGS.map((seg, idx) => (
+                  <div
+                    key={seg.label}
+                    data-bar-fill
+                    onMouseEnter={() => setActiveOutcome(idx)}
+                    onMouseLeave={() => setActiveOutcome(null)}
+                    className={`h-full cursor-pointer transition-opacity duration-200 ${
+                      idx === 0 ? 'rounded-l-full' : idx === 2 ? 'rounded-r-full' : ''
+                    }`}
+                    style={{
+                      width: seg.pct,
+                      backgroundColor: seg.color,
+                      opacity: activeOutcome !== null && activeOutcome !== idx ? 0.32 : 1,
+                    }}
+                  />
+                ))}
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-5 text-[12.5px] font-medium text-muted">
-                {OUTCOME_SEGS.map((seg) => (
-                  <span key={seg.label} className="inline-flex items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-[12.5px] font-medium text-muted">
+                {OUTCOME_SEGS.map((seg, idx) => (
+                  <button
+                    key={seg.label}
+                    type="button"
+                    onMouseEnter={() => setActiveOutcome(idx)}
+                    onMouseLeave={() => setActiveOutcome(null)}
+                    className={`inline-flex items-center gap-2 transition-colors ${
+                      activeOutcome === idx ? 'text-ink font-semibold' : ''
+                    }`}
+                  >
                     <span
                       className="w-2.5 h-2.5 rounded-full"
                       style={{ backgroundColor: seg.color }}
                     />
                     <span>{seg.label}</span>
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>
@@ -703,18 +686,21 @@ export default function PaymentsBoostNewsEvents({ data }) {
         </div>
 
         {/* FULL-BLEED BONUSES TROPHY STAGE */}
-        <div className="relative overflow-hidden border-t border-gold/30 py-16 sm:py-20">
+        <div
+          id="bonuses"
+          className="relative overflow-hidden border-t border-gold/30 py-16 sm:py-20"
+        >
           <div data-parallax-bg className="absolute inset-0 pointer-events-none">
             <img
               src="/images/bonuses-stage.jpg"
               alt="Ufa bonuses and jackpot prizes showcase"
-              className="w-full h-full object-cover object-center opacity-30"
+              className="w-full h-full object-cover object-center opacity-68"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(16,11,28,0.92) 0%, rgba(16,11,28,0.84) 50%, rgba(16,11,28,0.98) 100%)',
+                  'linear-gradient(180deg, rgba(16,11,28,0.82) 0%, rgba(16,11,28,0.54) 50%, rgba(16,11,28,0.92) 100%)',
               }}
             />
           </div>
@@ -746,10 +732,10 @@ export default function PaymentsBoostNewsEvents({ data }) {
                   tone: 'text-gold',
                 };
                 return (
-                  <div
+                  <SpotlightCard
                     key={item.head}
                     className={`rounded-2xl p-5 backdrop-blur-md flex flex-col hover:-translate-y-0.5 ${
-                      idx === 1 ? 'surface-card border-coral/45' : 'surface-card'
+                      idx === 1 ? 'border-coral/45' : ''
                     }`}
                   >
                     <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-dim">
@@ -762,7 +748,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
                     <p className="mt-2 text-[13.5px] leading-[1.62] text-muted prose-justified">
                       {item.desc}
                     </p>
-                  </div>
+                  </SpotlightCard>
                 );
               })}
             </div>

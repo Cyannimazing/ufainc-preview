@@ -19,22 +19,26 @@ export default function PageMotion({ children }) {
           '(prefers-reduced-motion: no-preference)',
           () => {
             const root = scope.current;
+            const animatedSet = new Set();
 
             // 1. HERO: Coordinated backdrop sweep + staggered editorial copy + right bento entrance
+            const heroSection = root.querySelector('#top');
             const heroBg = root.querySelector('[data-hero-bg]');
             const heroCopy = root.querySelectorAll('[data-hero-copy] > *');
             const heroBento = root.querySelectorAll('[data-hero-bento] > *');
             const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
             if (heroBg) {
+              animatedSet.add(heroBg);
               heroTl.fromTo(
                 heroBg,
-                { scale: 1.07, opacity: 0.25 },
-                { scale: 1, opacity: 1, duration: 1.15, clearProps: 'transform' },
+                { scale: 1.07, opacity: 0.3 },
+                { scale: 1, opacity: 1, duration: 1.1, clearProps: 'transform' },
                 0
               );
             }
             if (heroCopy.length) {
+              heroCopy.forEach((el) => animatedSet.add(el));
               heroTl.fromTo(
                 heroCopy,
                 { y: 24, opacity: 0 },
@@ -45,10 +49,11 @@ export default function PageMotion({ children }) {
                   stagger: 0.08,
                   clearProps: 'transform,opacity',
                 },
-                0.08
+                0.06
               );
             }
             if (heroBento.length) {
+              heroBento.forEach((el) => animatedSet.add(el));
               heroTl.fromTo(
                 heroBento,
                 { y: 28, opacity: 0 },
@@ -59,11 +64,11 @@ export default function PageMotion({ children }) {
                   stagger: 0.1,
                   clearProps: 'transform,opacity',
                 },
-                0.16
+                0.14
               );
             }
 
-            // 2. CREATIVE NUMBER COUNT-UP (preserves real static HTML pre-JS for SEO)
+            // 2. CREATIVE NUMBER COUNT-UP (preserves exact static SSR HTML pre-JS for SEO)
             root.querySelectorAll('[data-count-to]').forEach((el) => {
               const target = parseFloat(el.getAttribute('data-count-to') || '0');
               const prefix = el.getAttribute('data-count-prefix') || '';
@@ -95,8 +100,9 @@ export default function PageMotion({ children }) {
 
             // 3. STAGGERED CARD / STEP / GRID REVEALS (IN & OUT scroll motion)
             root.querySelectorAll('[data-reveal-grid]').forEach((grid) => {
-              const items = grid.children;
-              if (!items?.length) return;
+              const items = Array.from(grid.children || []);
+              if (!items.length) return;
+              items.forEach((el) => animatedSet.add(el));
               gsap.fromTo(
                 items,
                 { y: 26, opacity: 0 },
@@ -104,32 +110,34 @@ export default function PageMotion({ children }) {
                   y: 0,
                   opacity: 1,
                   duration: 0.62,
-                  stagger: 0.075,
+                  stagger: 0.07,
                   ease: 'power3.out',
                   clearProps: 'transform,opacity',
                   scrollTrigger: {
                     trigger: grid,
-                    start: 'top 86%',
+                    start: 'top 88%',
                     toggleActions: 'play none none reverse',
                   },
                 }
               );
             });
 
-            // 4. MASKED HEADING REVEALS
+            // 4. MASKED HEADING REVEALS (IN & OUT)
             root.querySelectorAll('[data-mask-heading]').forEach((h) => {
+              animatedSet.add(h);
               gsap.fromTo(
                 h,
-                { clipPath: 'inset(0 0 100% 0)', y: 14 },
+                { clipPath: 'inset(0 0 100% 0)', y: 14, opacity: 0 },
                 {
                   clipPath: 'inset(0 0 0% 0)',
                   y: 0,
+                  opacity: 1,
                   duration: 0.68,
                   ease: 'power3.out',
-                  clearProps: 'clipPath,transform',
+                  clearProps: 'clipPath,transform,opacity',
                   scrollTrigger: {
                     trigger: h,
-                    start: 'top 88%',
+                    start: 'top 90%',
                     toggleActions: 'play none none reverse',
                   },
                 }
@@ -150,7 +158,7 @@ export default function PageMotion({ children }) {
                     clearProps: 'strokeDasharray,strokeDashoffset',
                     scrollTrigger: {
                       trigger: path,
-                      start: 'top 88%',
+                      start: 'top 90%',
                       toggleActions: 'play none none reverse',
                     },
                   }
@@ -158,47 +166,80 @@ export default function PageMotion({ children }) {
               } catch {}
             });
 
-            // 6. PROPORTIONAL HORIZONTAL BAR WAVE (League Club Counts & Bet Boost Bars)
+            // 6. PROPORTIONAL HORIZONTAL BAR WAVE
             root.querySelectorAll('[data-bar-fill]').forEach((bar) => {
               gsap.fromTo(
                 bar,
                 { scaleX: 0, transformOrigin: 'left center' },
                 {
                   scaleX: 1,
-                  duration: 0.8,
+                  duration: 0.82,
                   ease: 'power3.out',
                   clearProps: 'transform',
                   scrollTrigger: {
                     trigger: bar,
-                    start: 'top 90%',
+                    start: 'top 92%',
                     toggleActions: 'play none none reverse',
                   },
                 }
               );
             });
 
-            // 7. HORIZONTAL SLIDE-IN PANELS (VIP Foil Pass, Phone Hardware, Tables)
+            // 7. HORIZONTAL SLIDE-IN PANELS (IN & OUT)
             root.querySelectorAll('[data-slide-x]').forEach((panel) => {
-              const dir = panel.getAttribute('data-slide-x') === 'left' ? -28 : 28;
+              animatedSet.add(panel);
+              const dir = panel.getAttribute('data-slide-x') === 'left' ? -26 : 26;
               gsap.fromTo(
                 panel,
                 { x: dir, opacity: 0 },
                 {
                   x: 0,
                   opacity: 1,
-                  duration: 0.72,
+                  duration: 0.7,
                   ease: 'power3.out',
                   clearProps: 'transform,opacity',
                   scrollTrigger: {
                     trigger: panel,
-                    start: 'top 86%',
+                    start: 'top 88%',
                     toggleActions: 'play none none reverse',
                   },
                 }
               );
             });
 
-            // 8. FULL-BLEED SECTION BACKDROP PARALLAX
+            // 8. UNIVERSAL IN & OUT ANIMATION FOR EVERY REMAINING KICKER, SUBHEADING, PARAGRAPH, TABLE WRAPPER & FOOTER BLOCK
+            const universalEls = root.querySelectorAll(
+              '[data-reveal-item], section:not(#top) h2, section:not(#top) h3, section:not(#top) p.prose-justified, section:not(#top) .hairline-gold, footer > div > div'
+            );
+            universalEls.forEach((el) => {
+              if (
+                animatedSet.has(el) ||
+                (heroSection && heroSection.contains(el)) ||
+                el.closest('[data-reveal-grid]') ||
+                el.closest('[data-slide-x]')
+              ) {
+                return;
+              }
+              animatedSet.add(el);
+              gsap.fromTo(
+                el,
+                { y: 18, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.56,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                  scrollTrigger: {
+                    trigger: el,
+                    start: 'top 92%',
+                    toggleActions: 'play none none reverse',
+                  },
+                }
+              );
+            });
+
+            // 9. FULL-BLEED SECTION BACKDROP PARALLAX
             root.querySelectorAll('[data-parallax-bg]').forEach((bg) => {
               gsap.fromTo(
                 bg,

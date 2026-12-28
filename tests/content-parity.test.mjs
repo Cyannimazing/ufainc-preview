@@ -94,6 +94,8 @@ const componentFiles = [
   'src/app/layout.jsx',
   'src/app/page.jsx',
   'src/components/Primitives.jsx',
+  'src/components/InteractiveNavAndChrome.jsx',
+  'src/components/InteractiveCharts.jsx',
   'src/components/HeroAndOverview.jsx',
   'src/components/AccessLiveRegister.jsx',
   'src/components/PaymentsBoostNewsEvents.jsx',

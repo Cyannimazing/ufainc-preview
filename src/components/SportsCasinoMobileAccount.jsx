@@ -30,6 +30,7 @@ import {
   PaginatedTable,
   TextWithAnchor,
 } from './Primitives';
+import { InteractiveDonut, CopyPillButton, SpotlightCard } from './InteractiveCharts';
 
 const SLOT_TITLES = [
   {
@@ -65,6 +66,7 @@ const SLOT_TITLES = [
 const LEAGUE_REGION_SEGS = [
   {
     label: 'EUROPE',
+    shortLabel: 'EUROPE',
     cnt: '5 Leagues',
     list: 'EPL, Bundesliga, Serie A, La Liga, Ligue 1',
     val: 5,
@@ -73,6 +75,7 @@ const LEAGUE_REGION_SEGS = [
   },
   {
     label: 'ASIA',
+    shortLabel: 'ASIA',
     cnt: '4 Leagues',
     list: 'Chinese Super League, Thai League 1, J League, K League',
     val: 4,
@@ -81,6 +84,7 @@ const LEAGUE_REGION_SEGS = [
   },
   {
     label: 'NORTH AMERICA',
+    shortLabel: 'N. AMERICA',
     cnt: '1 League',
     list: 'MLS (United States and Canada)',
     val: 1,
@@ -89,97 +93,20 @@ const LEAGUE_REGION_SEGS = [
   },
 ];
 
-function RegionLeaguesDonutSvg() {
-  const size = 100;
-  const strokeW = 12;
-  const r = (size - strokeW) / 2;
-  const circ = 2 * Math.PI * r;
-  let acc = 0;
-  return (
-    <div className="relative w-[100px] h-[100px] shrink-0 flex items-center justify-center">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke="#2E214D"
-          strokeWidth={strokeW}
-          opacity="0.45"
-        />
-        {LEAGUE_REGION_SEGS.map((seg) => {
-          const len = (seg.val / 10) * circ - 3;
-          const offset = -acc;
-          acc += (seg.val / 10) * circ;
-          return (
-            <circle
-              key={seg.label}
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={strokeW}
-              strokeDasharray={`${Math.max(4, len)} ${circ}`}
-              strokeDashoffset={offset}
-            />
-          );
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span data-count-to="10" className="text-[22px] font-extrabold leading-none text-ink">
-          10
-        </span>
-        <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-gold">
-          LEAGUES
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function SafeguardsRingSvg() {
-  const size = 96;
-  const strokeW = 11;
-  const r = (size - strokeW) / 2;
-  const circ = 2 * Math.PI * r;
-  const colors = ['#FF4B6E', '#E5BA5A', '#F6DC8C', '#FF4B6E', '#E5BA5A'];
-  let acc = 0;
-  return (
-    <div className="relative w-[96px] h-[96px] shrink-0 flex items-center justify-center">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        {colors.map((col, idx) => {
-          const len = circ / 5 - 3;
-          const offset = -acc;
-          acc += circ / 5;
-          return (
-            <circle
-              key={idx}
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              fill="none"
-              stroke={col}
-              strokeWidth={strokeW}
-              strokeDasharray={`${len} ${circ}`}
-              strokeDashoffset={offset}
-            />
-          );
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[19px] font-extrabold leading-none text-coral">18+</span>
-        <span className="mt-0.5 text-[8.5px] font-bold uppercase tracking-[0.12em] text-gold">
-          5 TOOLS
-        </span>
-      </div>
-    </div>
-  );
-}
+const SAFEGUARD_RING_SEGS = [
+  { label: 'Age Limit', shortLabel: '18+ GATE', centerVal: '18+', val: 1, color: '#FF4B6E' },
+  { label: 'Spending Limits', shortLabel: 'BUDGET', centerVal: '02', val: 1, color: '#E5BA5A' },
+  { label: 'Breaks', shortLabel: 'BREAKS', centerVal: '03', val: 1, color: '#F6DC8C' },
+  { label: 'Warning Signs', shortLabel: 'SIGNALS', centerVal: '04', val: 1, color: '#FF4B6E' },
+  { label: 'Support Resources', shortLabel: 'HELPLINES', centerVal: '05', val: 1, color: '#E5BA5A' },
+];
 
 export default function SportsCasinoMobileAccount({ data }) {
   const { s9, s10, s11, s12 } = data;
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeLeagueReg, setActiveLeagueReg] = useState(null);
+  const [activeSafeguard, setActiveSafeguard] = useState(null);
+  const [betTypeSel, setBetTypeSel] = useState([0, 0, 1, 2]);
 
   const allSportsRows = [...s9.sportsRowsP1, ...s9.sportsRowsP2];
   const allLeaguesRows = [...s9.leaguesRowsP1, ...s9.leaguesRowsP2];
@@ -245,13 +172,13 @@ export default function SportsCasinoMobileAccount({ data }) {
             <img
               src="/images/sports-arena.jpg"
               alt="Ufa multi-sport arena featuring football, basketball, tennis, and boxing"
-              className="w-full h-full object-cover object-center opacity-35"
+              className="w-full h-full object-cover object-center opacity-68"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(100deg, rgba(16,11,28,0.97) 0%, rgba(16,11,28,0.84) 55%, rgba(16,11,28,0.94) 100%)',
+                  'linear-gradient(100deg, rgba(16,11,28,0.88) 0%, rgba(16,11,28,0.55) 55%, rgba(16,11,28,0.82) 100%)',
               }}
             />
           </div>
@@ -319,40 +246,60 @@ export default function SportsCasinoMobileAccount({ data }) {
             <TextWithAnchor text={s9.leaguesIntro} anchor={s9.leaguesAnchor} href="#sports" />
           </p>
 
-          {/* EXACT 1-TO-1 FIGMA: 10 Football Leagues Regional Distribution Donut + Region Bars */}
+          {/* EXACT 1-TO-1 FIGMA: Interactive 10 Football Leagues Regional Distribution Donut */}
           <div
             data-slide-x
             className="mt-6 surface-card-gold rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row items-center gap-6 lg:gap-8"
           >
-            <RegionLeaguesDonutSvg />
+            <InteractiveDonut
+              segments={LEAGUE_REGION_SEGS}
+              totalValue="10"
+              totalLabel="LEAGUES"
+              size={104}
+              strokeW={12}
+              activeIndex={activeLeagueReg}
+              onHoverIndex={setActiveLeagueReg}
+            />
             <div className="flex-1 w-full">
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
                 DOMESTIC TOP DIVISIONS BY REGION (10 CONFIRMED LEAGUES)
               </div>
               <div className="mt-3.5 grid grid-cols-1 md:grid-cols-3 gap-5">
-                {LEAGUE_REGION_SEGS.map((seg) => (
-                  <div key={seg.label}>
-                    <div className="flex items-center justify-between text-[12px]">
-                      <span
-                        className="font-bold tracking-wider"
-                        style={{ color: seg.color }}
-                      >
-                        {seg.label}
-                      </span>
-                      <span className="font-semibold text-ink">{seg.cnt}</span>
+                {LEAGUE_REGION_SEGS.map((seg, idx) => {
+                  const isAct = activeLeagueReg === idx;
+                  const isDim = activeLeagueReg !== null && activeLeagueReg !== idx;
+                  return (
+                    <div
+                      key={seg.label}
+                      onMouseEnter={() => setActiveLeagueReg(idx)}
+                      onMouseLeave={() => setActiveLeagueReg(null)}
+                      className={`cursor-pointer rounded-xl p-2 -m-2 transition-all duration-200 ${
+                        isAct ? 'bg-obsidian/70' : ''
+                      }`}
+                      style={{ opacity: isDim ? 0.45 : 1 }}
+                    >
+                      <div className="flex items-center justify-between text-[12px]">
+                        <span
+                          className="font-bold tracking-wider"
+                          style={{ color: seg.color }}
+                        >
+                          {seg.label}
+                        </span>
+                        <span className="font-semibold text-ink">{seg.cnt}</span>
+                      </div>
+                      <div className="mt-1.5 h-2 rounded-full bg-obsidian overflow-hidden">
+                        <div
+                          data-bar-fill
+                          className="h-full rounded-full"
+                          style={{ width: seg.pct, backgroundColor: seg.color }}
+                        />
+                      </div>
+                      <div className="mt-1.5 text-[11.5px] text-muted leading-snug">
+                        {seg.list}
+                      </div>
                     </div>
-                    <div className="mt-1.5 h-2 rounded-full bg-obsidian overflow-hidden">
-                      <div
-                        data-bar-fill
-                        className="h-full rounded-full"
-                        style={{ width: seg.pct, backgroundColor: seg.color }}
-                      />
-                    </div>
-                    <div className="mt-1.5 text-[11.5px] text-muted leading-snug">
-                      {seg.list}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -411,13 +358,13 @@ export default function SportsCasinoMobileAccount({ data }) {
             <img
               src="/images/casino-stage.jpg"
               alt="Ufa live casino studio and table games"
-              className="w-full h-full object-cover object-center opacity-35"
+              className="w-full h-full object-cover object-center opacity-65"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(100deg, rgba(10,6,20,0.97) 0%, rgba(10,6,20,0.82) 55%, rgba(10,6,20,0.96) 100%)',
+                  'linear-gradient(100deg, rgba(10,6,20,0.88) 0%, rgba(10,6,20,0.54) 55%, rgba(10,6,20,0.88) 100%)',
               }}
             />
           </div>
@@ -465,18 +412,21 @@ export default function SportsCasinoMobileAccount({ data }) {
         </div>
 
         {/* FULL-BLEED VIBRANT SLOT LOBBY STAGE */}
-        <div className="relative overflow-hidden border-y border-gold/30 py-16 sm:py-20 bg-plum">
+        <div
+          id="slots-lobby"
+          className="relative overflow-hidden border-y border-gold/30 py-16 sm:py-20 bg-plum"
+        >
           <div data-parallax-bg className="absolute inset-0 pointer-events-none">
             <img
               src="/images/slots-stage.jpg"
               alt="Ufa slot games vibrant golden reels showcase"
-              className="w-full h-full object-cover object-center opacity-35"
+              className="w-full h-full object-cover object-center opacity-68"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(16,11,28,0.92) 0%, rgba(16,11,28,0.82) 50%, rgba(16,11,28,0.96) 100%)',
+                  'linear-gradient(180deg, rgba(16,11,28,0.82) 0%, rgba(16,11,28,0.52) 50%, rgba(16,11,28,0.88) 100%)',
               }}
             />
           </div>
@@ -498,9 +448,9 @@ export default function SportsCasinoMobileAccount({ data }) {
               className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
             >
               {SLOT_TITLES.map((slot) => (
-                <div
+                <SpotlightCard
                   key={slot.name}
-                  className={`rounded-2xl bg-plum/90 backdrop-blur-md border ${slot.border} p-5 transition-transform duration-200 hover:-translate-y-1`}
+                  className={`rounded-2xl bg-plum/90 backdrop-blur-md border ${slot.border} p-5 hover:-translate-y-1`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -514,7 +464,7 @@ export default function SportsCasinoMobileAccount({ data }) {
                   </div>
                   <div className="mt-3 text-[20px] font-extrabold text-ink">{slot.name}</div>
                   <p className="mt-1.5 text-[12.5px] text-muted leading-snug">{slot.desc}</p>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
           </div>
@@ -700,19 +650,27 @@ export default function SportsCasinoMobileAccount({ data }) {
                         </span>
                       </div>
 
-                      {/* Mini Visual Market Graphic */}
+                      {/* Interactive Clickable Mini Visual Market Graphic */}
                       <div className="mt-2.5 p-1.5 rounded-lg bg-obsidian border border-hairline flex items-center gap-1.5">
                         {sp.pills.map((lbl, j) => (
-                          <span
+                          <button
                             key={lbl}
-                            className={`flex-1 text-center py-1 rounded-md text-[10.5px] font-bold ${
-                              j === sp.act
-                                ? 'bg-gold-metallic text-obsidian'
-                                : 'bg-amethyst text-muted'
+                            type="button"
+                            onClick={() =>
+                              setBetTypeSel((prev) => {
+                                const next = [...prev];
+                                next[i] = j;
+                                return next;
+                              })
+                            }
+                            className={`flex-1 text-center py-1 rounded-md text-[10.5px] font-bold transition-all duration-200 ${
+                              betTypeSel[i] === j
+                                ? 'bg-gold-metallic text-obsidian shadow-sm shadow-gold/30'
+                                : 'bg-amethyst text-muted hover:text-goldLight'
                             }`}
                           >
                             {lbl}
-                          </span>
+                          </button>
                         ))}
                       </div>
 
@@ -1023,9 +981,12 @@ export default function SportsCasinoMobileAccount({ data }) {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:divide-x lg:divide-hairlineHi"
             >
               <div className="lg:pr-6">
-                <div className="flex items-center gap-2.5 text-[20px] font-extrabold text-ink">
-                  <MessageSquare className="w-5 h-5 text-gold shrink-0" />
-                  <span>@UFABETSH</span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-[20px] font-extrabold text-ink">
+                    <MessageSquare className="w-5 h-5 text-gold shrink-0" />
+                    <span>@UFABETSH</span>
+                  </div>
+                  <CopyPillButton value="@UFABETSH" label="Copy" />
                 </div>
                 <div className="mt-1.5 text-[13px] font-semibold text-gold">
                   Official Line Support
@@ -1036,9 +997,12 @@ export default function SportsCasinoMobileAccount({ data }) {
               </div>
 
               <div className="lg:px-6">
-                <div className="flex items-center gap-2.5 text-[20px] font-extrabold text-ink">
-                  <Phone className="w-5 h-5 text-goldLight shrink-0" />
-                  <span>+66927363782</span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-[20px] font-extrabold text-ink">
+                    <Phone className="w-5 h-5 text-goldLight shrink-0" />
+                    <span>+66927363782</span>
+                  </div>
+                  <CopyPillButton value="+66927363782" label="Copy" />
                 </div>
                 <div className="mt-1.5 text-[13px] font-semibold text-goldLight">
                   Direct Phone Line
@@ -1080,8 +1044,8 @@ export default function SportsCasinoMobileAccount({ data }) {
         {/* EXACT 1-TO-1 FIGMA: VISUAL RESPONSIBLE GAMBLING SUITE + VISUAL CUSTOMER SUPPORT SUITE (ZERO TEXT WALL!) */}
         <div className="bg-aubergine py-16 sm:py-20">
           <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-            {/* PART A: 5-TOOL RADIAL RING + 5 ICON-MEDALLION SAFEGUARD CARDS */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* PART A: INTERACTIVE 5-TOOL RADIAL RING + 5 ICON-MEDALLION SAFEGUARD CARDS */}
+            <div id="responsible-play" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <SectionKicker
                   icon={HeartHandshake}
@@ -1101,7 +1065,16 @@ export default function SportsCasinoMobileAccount({ data }) {
 
               <div data-slide-x className="lg:col-span-5">
                 <div className="surface-card border-coral/40 rounded-2xl p-5 flex items-center gap-5">
-                  <SafeguardsRingSvg />
+                  <InteractiveDonut
+                    segments={SAFEGUARD_RING_SEGS}
+                    totalValue="18+"
+                    totalLabel="5 TOOLS"
+                    size={98}
+                    strokeW={11}
+                    centerTone="text-coral"
+                    activeIndex={activeSafeguard}
+                    onHoverIndex={setActiveSafeguard}
+                  />
                   <div>
                     <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-coral">
                       PLAYER PROTECTION FRAMEWORK
@@ -1123,11 +1096,18 @@ export default function SportsCasinoMobileAccount({ data }) {
             >
               {s12.responsible.map((item, i) => {
                 const { Icon, tag, coral } = respSpecs[i];
+                const isAct = activeSafeguard === i;
                 return (
                   <div
                     key={item.head}
-                    className={`surface-card rounded-2xl p-5 flex flex-col hover:-translate-y-0.5 ${
-                      coral ? 'border-coral/40' : ''
+                    onMouseEnter={() => setActiveSafeguard(i)}
+                    onMouseLeave={() => setActiveSafeguard(null)}
+                    className={`rounded-2xl p-5 flex flex-col transition-all duration-250 hover:-translate-y-0.5 ${
+                      isAct
+                        ? 'surface-card-gold shadow-lg shadow-gold/15'
+                        : coral
+                        ? 'surface-card border-coral/40'
+                        : 'surface-card'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -1162,7 +1142,7 @@ export default function SportsCasinoMobileAccount({ data }) {
             <SectionDivider className="my-14" />
 
             {/* PART B: OPERATING HOURS TIMELINE COMPARISON CHART + 2x3 CHANNEL STEP CARDS */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div id="customer-support" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">
                 <SectionKicker
                   icon={MessageSquare}

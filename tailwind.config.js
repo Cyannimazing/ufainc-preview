@@ -29,7 +29,7 @@ module.exports = {
         prompt: ['var(--font-prompt)', 'Prompt', 'sans-serif'],
       },
       maxWidth: {
-        editorial: '1440px',
+        editorial: '1280px',
       },
     },
   },
