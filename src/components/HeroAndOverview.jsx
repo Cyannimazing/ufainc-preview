@@ -421,37 +421,42 @@ export default function HeroAndOverview({ data }) {
           />
         </div>
 
-        <div className="relative max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-          {/* EXACT 1-TO-1 FIGMA VIP HEADER FULL-WIDTH ON TOP + CENTERED FOIL PASS LEFT | 2x3 CONDITIONS RIGHT */}
-          <div className="max-w-4xl">
+        <div className="relative max-w-editorial mx-auto px-5 sm:px-8 lg:px-10">
+          {/* EXACT 1-TO-1 FIGMA VIP HEADER FULL-WIDTH ON TOP + FLUSH TOP-ALIGNED FOIL PASS LEFT | 2x3 CONDITIONS RIGHT */}
+          <div className="w-full">
             <SectionKicker icon={Crown} label="VIP ACCOUNT CONDITIONS" />
             <h3
               data-mask-heading
-              className="mt-3 text-[24px] sm:text-[32px] font-extrabold tracking-tight text-ink"
+              className="mt-2.5 text-[24px] sm:text-[32px] font-extrabold tracking-tight text-ink"
             >
               {s1.h3Vip}
             </h3>
-            <ReadMoreClamp text={s1.vipIntro} className="mt-3.5" />
+            <p className="mt-3 text-[15px] sm:text-[15.5px] leading-[1.7] text-muted prose-justified">
+              {s1.vipIntro}
+            </p>
           </div>
 
-          <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div data-slide-x="left" className="lg:col-span-5">
-              <div className="foil-shimmer rounded-2xl p-6 border border-gold/45 bg-gradient-to-br from-[#291C4A] via-[#1B1134] to-[#0E091A] shadow-2xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1">
-                <div className="flex items-center justify-between gap-3">
-                  <img
-                    src="/images/ufa-logo.png"
-                    alt="Ufa VIP emblem"
-                    className="h-8 w-auto object-contain"
-                  />
-                  <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.14em] bg-gold-metallic text-obsidian">
-                    INVITATION TIER
-                  </span>
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div data-slide-x="left" className="lg:col-span-5 flex">
+              <div className="w-full foil-shimmer rounded-2xl p-6 sm:p-7 border border-gold/45 bg-gradient-to-br from-[#291C4A]/95 via-[#1B1134]/95 to-[#0E091A]/95 shadow-2xl shadow-black/50 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <img
+                      src="/images/ufa-logo.png"
+                      alt="Ufa VIP emblem"
+                      className="h-9 w-auto object-contain"
+                    />
+                    <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.14em] bg-gold-metallic text-obsidian">
+                      INVITATION TIER
+                    </span>
+                  </div>
+                  <div className="mt-6 text-[22px] font-extrabold text-ink">UFA VIP Member</div>
+                  <p className="mt-2 text-[14px] leading-[1.68] text-muted">
+                    Direct invitation privileges for verified 18+ members with a personal account manager, higher betting limits, special bonuses, personalized cashback, and faster withdrawals.
+                  </p>
                 </div>
-                <div className="mt-5 text-[20px] font-bold text-ink">UFA VIP Member</div>
-                <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
-                  Direct invitation privileges for verified 18+ members with a personal account manager and priority withdrawals.
-                </p>
-                <div className="mt-5 pt-4 border-t border-gold/25 grid grid-cols-3 gap-3 text-[11.5px]">
+
+                <div className="mt-6 pt-5 border-t border-gold/25 grid grid-cols-2 gap-4 text-[12px]">
                   <div>
                     <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
                       ACCOUNT MANAGER
@@ -468,7 +473,13 @@ export default function HeroAndOverview({ data }) {
                     <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
                       WITHDRAWALS
                     </div>
-                    <div className="mt-0.5 font-semibold text-coral">Priority Queue</div>
+                    <div className="mt-0.5 font-semibold text-coral">Faster VIP Queue</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
+                      QUALIFICATION
+                    </div>
+                    <div className="mt-0.5 font-semibold text-ink">Verified 18+ Invite</div>
                   </div>
                 </div>
               </div>

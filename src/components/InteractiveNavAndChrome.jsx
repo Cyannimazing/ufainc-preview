@@ -201,17 +201,21 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
       {/* MORPHING FLOATING GLASS COMMAND NAVBAR */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ease-out ${
-          scrolled ? 'pt-2.5 px-3 sm:px-6' : 'pt-0 px-0'
+          scrolled ? 'pt-2.5 px-4 sm:px-6' : 'pt-0 px-0'
         }`}
       >
         <div
-          className={`mx-auto transition-all duration-300 ease-out relative overflow-visible ${
+          className={`mx-auto transition-all duration-300 ease-out relative ${
             scrolled
-              ? 'max-w-[1460px] rounded-2xl bg-obsidian/88 backdrop-blur-xl border border-gold/30 shadow-[0_18px_48px_-14px_rgba(4,2,12,0.85)]'
-              : 'max-w-full bg-obsidian/95 backdrop-blur-md border-b border-hairline'
+              ? 'max-w-editorial rounded-2xl bg-obsidian/90 backdrop-blur-xl border border-gold/30 shadow-[0_18px_48px_-14px_rgba(4,2,12,0.85)]'
+              : 'w-full bg-obsidian/95 backdrop-blur-md border-b border-hairline'
           }`}
         >
-          <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[72px] flex items-center justify-between gap-2.5">
+          <div
+            className={`mx-auto h-[68px] sm:h-[72px] flex items-center justify-between gap-3 ${
+              scrolled ? 'w-full px-5 sm:px-7' : 'max-w-editorial px-5 sm:px-8 lg:px-10'
+            }`}
+          >
             {/* Direct Transparent Official Gold UFA Logo */}
             <a href="#top" className="flex items-center shrink-0 focus:outline-none group">
               <img

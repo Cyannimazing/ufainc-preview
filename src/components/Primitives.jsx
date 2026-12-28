@@ -29,8 +29,8 @@ export function TextWithAnchor({ text, anchor, href = '#' }) {
 }
 
 /**
- * Liquid IN & OUT animated 3-line alpha-fade default clamp with Read more / Show less toggle.
- * Keeps 100% verbatim copy in the DOM for SEO.
+ * Liquid bidirectional IN & OUT animated 3-line alpha-fade clamp with Read more / Show less toggle.
+ * Animates exact pixel height smoothly on BOTH expand AND collapse (zero snapping from -webkit-line-clamp!).
  */
 export function ReadMoreClamp({
   text,
@@ -42,43 +42,63 @@ export function ReadMoreClamp({
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const contentRef = useRef(null);
-  const [fullHeight, setFullHeight] = useState(420);
+  const [fullHeight, setFullHeight] = useState(260);
+  const [needsClamp, setNeedsClamp] = useState(true);
   const shouldJustify = justified && text && text.length > 105;
+  const COLLAPSED_PX = 82; // ~3 lines at 15.5px * 1.72
 
   useEffect(() => {
-    if (contentRef.current) {
-      setFullHeight(contentRef.current.scrollHeight + 16);
-    }
-  }, [text, expanded]);
+    const measure = () => {
+      if (!contentRef.current) return;
+      const h = contentRef.current.scrollHeight;
+      setFullHeight(h + 6);
+      setNeedsClamp(h > COLLAPSED_PX + 10);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [text]);
+
+  const isCollapsed = needsClamp && !expanded;
 
   return (
     <div className={className}>
       <div
-        className="overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ maxHeight: expanded ? `${fullHeight}px` : '5.3em' }}
+        className="relative overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style={{
+          maxHeight: isCollapsed ? `${COLLAPSED_PX}px` : `${fullHeight}px`,
+          WebkitMaskImage: isCollapsed
+            ? 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.16) 100%)'
+            : 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 100%)',
+          maskImage: isCollapsed
+            ? 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.16) 100%)'
+            : 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 100%)',
+        }}
       >
         <p
           ref={contentRef}
-          className={`text-[15px] md:text-[16px] leading-[1.72] text-muted transition-all duration-300 ${
+          className={`text-[15px] md:text-[16px] leading-[1.72] text-muted ${
             shouldJustify ? 'prose-justified' : ''
-          } ${!expanded ? 'clamp-3-fade' : ''}`}
+          }`}
         >
           <TextWithAnchor text={text} anchor={anchor} href={anchorHref} />
         </p>
       </div>
-      <button
-        type="button"
-        onClick={() => setExpanded((v) => !v)}
-        className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-gold hover:text-goldLight transition-colors focus:outline-none group"
-        aria-expanded={expanded}
-      >
-        <span>{expanded ? 'Show less' : 'Read more'}</span>
-        <ChevronDown
-          className={`w-3.5 h-3.5 transition-transform duration-300 ease-out ${
-            expanded ? 'rotate-180' : 'rotate-0 group-hover:translate-y-0.5'
-          }`}
-        />
-      </button>
+      {needsClamp ? (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-gold hover:text-goldLight transition-colors focus:outline-none group"
+          aria-expanded={expanded}
+        >
+          <span>{expanded ? 'Show less' : 'Read more'}</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform duration-300 ease-out ${
+              expanded ? 'rotate-180' : 'rotate-0 group-hover:translate-y-0.5'
+            }`}
+          />
+        </button>
+      ) : null}
     </div>
   );
 }
