@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #100b1c;
+    color: #f8f7fc;
+    font-family: var(--font-prompt), 'Prompt', sans-serif;
+  }
+
+  body {
+    background-color: #100b1c;
+    color: #f8f7fc;
+  }
+
+  /* Strip ugly native browser number spinners completely */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* Brushed metallic gold primary gradient */
+.bg-gold-metallic {
+  background: linear-gradient(100deg, #f6dc8c 0%, #e5ba5a 52%, #bd8924 100%);
+}
+
+.text-gold-metallic {
+  background: linear-gradient(100deg, #f6dc8c 0%, #e5ba5a 58%, #bd8924 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Clean continuous gold-to-plum architectural hairline divider (zero diamonds, zero stars) */
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(229, 186, 90, 0) 0%,
+    rgba(229, 186, 90, 0.45) 28%,
+    rgba(229, 186, 90, 0.72) 50%,
+    rgba(229, 186, 90, 0.45) 72%,
+    rgba(229, 186, 90, 0) 100%
+  );
+}
+
+/* Direct alpha-fade 3-line text clamp (zero opaque black boxes) */
+.clamp-3-fade {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 54%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 54%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+}
+
+/* Pure horizontal side-scroll rail without visible scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editorial justified body copy for paragraphs > 105 chars */
+.prose-justified {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+}
+
+/* Subtle kinetic marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth panel enter transition for table pagination & filters */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle live pulse ring */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.animate-live-dot {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* Refined interactive card surfaces with restrained hover elevation */
+.surface-card {
+  background: linear-gradient(160deg, rgba(31, 21, 56, 0.88) 0%, rgba(22, 15, 41, 0.94) 100%);
+  border: 1px solid #2e214d;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.surface-card:hover {
+  border-color: rgba(229, 186, 90, 0.35);
+}
+
+.surface-card-gold {
+  background: linear-gradient(145deg, rgba(41, 28, 74, 0.92) 0%, rgba(22, 15, 41, 0.96) 100%);
+  border: 1px solid rgba(229, 186, 90, 0.38);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.surface-card-gold:hover {
+  border-color: rgba(229, 186, 90, 0.65);
+}
+
+/* Photorealistic Machined Titanium Smartphone Chassis */
+.titanium-phone-chassis {
+  background: linear-gradient(145deg, #2d2638 0%, #15111d 35%, #09070e 70%, #2a2135 100%);
+  box-shadow:
+    0 32px 64px -18px rgba(4, 2, 12, 0.92),
+    0 0 0 1px rgba(229, 186, 90, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(229, 186, 90, 0.18);
+}
+
+.phone-glass-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 32%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(229, 186, 90, 0.03) 100%
+  );
+}

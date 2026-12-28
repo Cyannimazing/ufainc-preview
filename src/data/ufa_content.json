@@ -1,0 +1,1709 @@
+{
+  "hashes": {
+    "hero": "1ee2ddaa926a413c7ff9b9e92b65c631fd32003a",
+    "boost": "64c788505f88e663413f037083757761857e88de",
+    "casino": "c76ff45777d867385ff21d99be8bcbefc700e2d6",
+    "mobile": "23b5869cab2b02df8ae988d074cb4f183b9ce2ee",
+    "news": "327359b857bb1c44910b246989e5e1fcfdf69a89",
+    "logoUfa": "474d221e5cafa5127132cac8d8a97a1c950f3312",
+    "banking": "326e502043376e341e9a1bfec8c3e8aa76b3f56b",
+    "multisport": "b160cf44c448295b237f88ba3c4f21bffc8b346f",
+    "plumHero": "4b712ea28706ac91ef16e802acc2e0b57e3973d5",
+    "plumBoost": "30f51c809218b4c07aa16a82e08198a1d863dbd0",
+    "plumCasino": "91e7f7e077a4cf3ffaf43b08c5b2cbb3b2aa5ade",
+    "plumMobile": "cfe248bc9c688e06573f4f9616bbc4cf9999fb87",
+    "plumNews": "82f8bf08f0d2b978e7e1e86a4a3f5f7f979f9609",
+    "plumMultisport": "c52f0a583f2ec604bf706f6bf242d1556e741aaa",
+    "plumBanking": "7a463b434bb310d760ed618c703ec2c8dd9d2c4e",
+    "plumVip": "68b65babdf53dc5e3273fbb7451dd5e8d8ec9b9a",
+    "livelyBonuses": "87bde59bd05955f42ace37afa347dea61dacd43a",
+    "livelySlots": "99a2afa9548811a4f6af02ba19c78a32ae16b6e5",
+    "livelyNews": "110b26deb2bb2c7873f875cb917663b4951734af",
+    "livelySports": "c4906feb5e108d3a7b18a86c8de3fdb17c14908b"
+  },
+  "brand": {
+    "domain": "ufainc.",
+    "h1": "Ufa: Sports Betting, Live Football, Casino Games, Platform Features",
+    "heroBadge": "UFAINC. OFFICIAL PLATFORM GUIDE · EST. 2009 · 18+ · DEC 2026",
+    "heroLead1": "Ufa brings football markets, live match coverage, and a full casino lobby together under one member login. Ufa lists football, basketball, tennis, rugby, boxing, MMA, baseball, American football, snooker, badminton, cricket, handball, volleyball, and ice hockey among its sports. The casino section covers live baccarat, blackjack, roulette, poker, sic bo, slots, video poker, lottery games, fish shooting, and keno. Football offers the widest coverage, with the site stating that more than 1,500 matches are covered each week. Ufa operates under an 18-plus age notice.",
+    "heroLead2": "Account access is available through the official website and the mobile app for Android and iOS. Registration needs a username, a password, a phone number, a one-time password, and a bank account or True Money Wallet. Ufa supports bank account and wallet payments and adds a Bet Boost feature, VIP account benefits, cashback, free spins, and jackpot prizes. The interface runs in 14 languages, from Thai and English to Korean and Portuguese. Support channels include a Line account, a phone number, and an email address.",
+    "navLinks": [
+      "Overview",
+      "Access",
+      "Live Football",
+      "Register",
+      "Deposits",
+      "Bet Boost",
+      "Sports",
+      "Casino",
+      "Mobile"
+    ],
+    "jumpTabs": [
+      "What is Ufa",
+      "Access & App",
+      "Live Football",
+      "Registration",
+      "Deposits",
+      "Bet Boost",
+      "News & Results",
+      "Events & Bonuses",
+      "Sports & Leagues",
+      "Casino Games",
+      "Mobile Betting",
+      "Account & Support"
+    ],
+    "heroKpis": [
+      {
+        "val": "1,500+",
+        "label": "Weekly Football Matches",
+        "sub": "Pre-match & in-play",
+        "icon": "trophy",
+        "tip": "Ufa states more than 1,500 football matches are covered each week across global leagues and cups."
+      },
+      {
+        "val": "15",
+        "label": "Sports Categories",
+        "sub": "Football to Muay Thai",
+        "icon": "zap",
+        "tip": "Covers football, basketball, tennis, rugby, boxing, MMA, baseball, American football, snooker, badminton, cricket, handball, volleyball, ice hockey, and Muay Thai."
+      },
+      {
+        "val": "14",
+        "label": "Interface Languages",
+        "sub": "Thai, EN, Asian & EU",
+        "icon": "globe",
+        "tip": "Supports 14 interface languages plus Filipino in the header menu, from Thai and English to Korean and Portuguese."
+      },
+      {
+        "val": "1-5 min",
+        "label": "Deposit & Payout",
+        "sub": "100 baht min · 0 fee",
+        "icon": "clock",
+        "tip": "Bank Account Transfer and True Money Wallet start at 100 baht with 0 baht fees and 1 to 5 minute processing."
+      }
+    ],
+    "liveTicker": [
+      {
+        "league": "Premier League",
+        "match": "Hull City vs Leeds United",
+        "score": "19:30",
+        "time": "29 DEC",
+        "live": true
+      },
+      {
+        "league": "Premier League",
+        "match": "Everton vs Manchester City",
+        "score": "20:15",
+        "time": "29 DEC",
+        "live": true
+      },
+      {
+        "league": "Premier League",
+        "match": "Aston Villa vs Liverpool",
+        "score": "20:15",
+        "time": "30 DEC",
+        "live": false
+      }
+    ]
+  },
+  "s1": {
+    "h2": "What is Ufa?",
+    "body": "Ufa is an online betting platform that offers sports betting, live football betting, and casino games through one registered account. Ufa exists to give members a single place for match markets, in-play betting, and table or slot gaming. Members reach football, basketball, tennis, and boxing from the same menu, with the rest of the sports list one tap away. The casino side adds live dealer tables, slots, video poker, lottery formats, fish shooting, and keno. Ufa states that the site opened in 2009 and that the platform serves members in several Asian markets, though the page gives no independent source for either claim. The website sets an age limit of 18 and requires a bank account or True Money Wallet for account verification. Members can access the site via a browser or the mobile app.",
+    "pillars": [
+      {
+        "title": "1,500+ Weekly Football Matches",
+        "desc": "Widest sportsbook coverage with pre-match and live odds across 15 sports.",
+        "icon": "trophy"
+      },
+      {
+        "title": "Live Dealer & Slot Lobby",
+        "desc": "Baccarat, blackjack, roulette, poker, sic bo, Gates of Olympus, Sweet Bonanza, and Mega Moolah.",
+        "icon": "spark"
+      },
+      {
+        "title": "18+ Verified Member Access",
+        "desc": "OTP phone verification linked to a matching bank account or True Money Wallet.",
+        "icon": "shield"
+      }
+    ],
+    "h3Services": "Which Betting Services are Available on Ufa?",
+    "servicesIntro": "The betting services on Ufa cover sports betting, live betting, casino games, promotions, and account services. The table below groups each service by category and lists the features confirmed on the site.",
+    "servicesHeaders": [
+      "Category",
+      "Available Services",
+      "Main Features"
+    ],
+    "servicesRows": [
+      [
+        "Sports Betting",
+        "Football, basketball, tennis, rugby, boxing, MMA, baseball, American football, snooker, badminton, cricket, handball, volleyball, ice hockey",
+        "More than 1,500 football matches each week, with pre-match markets for every listed sport"
+      ],
+      [
+        "Live Betting",
+        "In-play football markets and live score tracking",
+        "Running score, match clock, and markets that update during the match"
+      ],
+      [
+        "Casino Games",
+        "Live baccarat, blackjack, roulette, poker, sic bo, slots, video poker, lottery, fish shooting, keno",
+        "Live dealer tables and slot titles such as Gates of Olympus and Sweet Bonanza"
+      ],
+      [
+        "Promotions",
+        "Bet Boost, free spins, jackpot prizes, cashback",
+        "Bet Boost starts from a stake of 10 baht and accepts 1 to 12 selections"
+      ],
+      [
+        "Account Services",
+        "Registration, bank and wallet verification, VIP membership, customer support",
+        "One-time password verification and dedicated support for VIP members"
+      ]
+    ],
+    "h3Vip": "What are the Ufa VIP Account Conditions?",
+    "vipIntro": "The Ufa VIP account conditions describe who receives VIP status, the benefits associated with it, and the rules that apply to VIP accounts. The site lists the benefits in detail, whereas the qualification criteria stay unpublished. VIP members still follow the standard age, verification, and payment rules. The Ufa VIP account conditions are listed below.",
+    "vipItems": [
+      {
+        "head": "Eligibility",
+        "desc": "A VIP account starts with a registered and verified member account aged 18 or older. The site publishes no deposit total or betting volume that triggers VIP status. Invitation-based rewards suggest that the platform selects VIP members directly."
+      },
+      {
+        "head": "Personal Account Manager",
+        "desc": "VIP members receive a personal account manager for account questions. The manager handles requests faster than the standard queue. The service replaces general support for routine inquiries."
+      },
+      {
+        "head": "Faster Withdrawals",
+        "desc": "The site states that withdrawals are faster for VIP members. No processing time appears in the published terms. The benefit applies after the standard account verification."
+      },
+      {
+        "head": "Higher Betting Limits",
+        "desc": "VIP accounts receive higher betting limits than standard accounts. The stated maximum stake on the Bet Boost page is 20,000 baht. The VIP limit itself is not published."
+      },
+      {
+        "head": "Bonuses and Cashback",
+        "desc": "VIP members receive special bonuses and personalized cashback. Offer values and wagering rules are not published. Invitation-only rewards complete the package."
+      },
+      {
+        "head": "Dedicated Support",
+        "desc": "A dedicated support line handles VIP inquiries. The line sits beside the Line account and phone channels used by standard members. Response times are not published."
+      }
+    ]
+  },
+  "s2": {
+    "h2": "How can Users Access Ufa?",
+    "intro": "Users access Ufa through the official website in a browser or through the mobile app on Android and iOS. The website runs on any modern browser and needs a stable internet connection, whereas the app installs on a phone and keeps the account one tap away. Both channels share the same account, wallet, and betting history. The table below compares the two access methods.",
+    "accessHeaders": [
+      "Access Method",
+      "Purpose",
+      "Supported Devices",
+      "Requirements"
+    ],
+    "accessRows": [
+      [
+        "Official Website",
+        "Registration, betting, deposits, withdrawals, and account management",
+        "Desktop computers, laptops, tablets, and phones with a current browser",
+        "A stable internet connection, a registered account, and age 18 or older"
+      ],
+      [
+        "Android App",
+        "Fast access to live football, casino games, and account tools on a phone",
+        "Android phones and tablets",
+        "APK download from the official site, permission to install apps from unknown sources, and a registered account"
+      ],
+      [
+        "iOS App",
+        "Mobile betting and account management on Apple devices",
+        "iPhones and iPads",
+        "App Store listing or an install link from the official site, plus a registered account"
+      ]
+    ],
+    "h3Address": "What is the Official Ufa Website Address?",
+    "addressBody": "The official Ufa website address is Ufainc., the single web address that opens the main Ufa platform in a browser. The address leads to the homepage, where the login fields, the registration button, and the 18-plus age notice appear at the top. Members type Ufainc. straight into the address bar instead of following links from messages or search ads. The address bar shows the exact domain, so a quick check separates the real site from an imitation. Addresses with random numbers at the end or free domain extensions point to imitation sites. Entering the address by hand protects members from sponsored links that copy the layout. Ufa updates the address on the official homepage and through verified support channels when the platform moves to a new domain.",
+    "h3Work": "How does Ufa Website Access Work?",
+    "workIntro": "Ufa website access works by opening the official address in a browser and signing in with the member username and password. The process covers the address check, login, one-time password, and steps for address changes and for handling unavailable links. Address changes occur when the platform moves to a new domain, so the homepage and verified support channels reflect the latest address. A link that fails to load usually points to an outdated address, and the official address restores access. Legitimate access information appears on the official homepage and through the verified support channels, never through unknown messages or pop-ups. Ufa website access works by following the six steps below.",
+    "workSteps": [
+      {
+        "num": "01",
+        "head": "Open the Official Address",
+        "desc": "Type Ufainc into the address bar of a current browser. Entering the address by hand keeps the visit away from copied pages in search ads or messages."
+      },
+      {
+        "num": "02",
+        "head": "Check the Homepage",
+        "desc": "Confirm that the address bar shows the exact domain and that the page keeps the 18-plus age notice. The login fields and the registration button sit at the top of the page."
+      },
+      {
+        "num": "03",
+        "head": "Sign In to the Account",
+        "desc": "Enter the member username and password in the login fields. Confirm the one-time password when the platform asks for it."
+      },
+      {
+        "num": "04",
+        "head": "Follow Address Changes",
+        "desc": "Read the homepage notice and the verified support channels when the platform moves to a new domain. Each update names the new address, so the member replaces the saved bookmark with it."
+      },
+      {
+        "num": "05",
+        "head": "Reload Unavailable Links",
+        "desc": "Return to Ufainc when a link fails to load, since a failed link usually points to an outdated address. Clear the browser cache and check the internet connection when the page stays blank."
+      },
+      {
+        "num": "06",
+        "head": "Verify Legitimate Access Information",
+        "desc": "Trust addresses that appear on the official homepage or come from verified support channels. Skip addresses from unknown messages, pop-ups, or pages that ask for passwords outside the login form."
+      }
+    ],
+    "h3Restrictions": "Which Access Restrictions Apply to Ufa?",
+    "restrictionsIntro": "The access restrictions on Ufa cover age, location, browser, device, and account conditions. Each restriction protects the account and keeps the platform within the legal limits of the member's location. The access restrictions that apply to Ufa are listed below.",
+    "restrictions": [
+      {
+        "head": "Age Requirement",
+        "desc": "Members must be 18 or older. The platform shows the age notice on the homepage. Accounts that fail the age check lose access."
+      },
+      {
+        "head": "Geographical Requirement",
+        "desc": "Online gambling must be legal where the member lives. The site lists this among the six registration requirements. Members confirm the rule before they register."
+      },
+      {
+        "head": "Browser Requirement",
+        "desc": "A current browser with a stable internet connection is required to load the site. Older browsers struggle with live pages and casino streams. Updating the browser fixes most loading problems."
+      },
+      {
+        "head": "Device Requirement",
+        "desc": "A supported phone, tablet, or computer is needed. The Android app installs from the official APK, and the iOS app installs through the App Store listing or an install link. Devices that cannot install the app use the browser instead."
+      },
+      {
+        "head": "Account Requirement",
+        "desc": "A working email address, a phone number, and a bank account or a True Money Wallet are required to complete the account. The wallet or bank account verifies the member and receives withdrawals. Incomplete accounts keep access limited."
+      }
+    ],
+    "h3AppWork": "How does the Ufa Mobile App Work?",
+    "appWorkBody": "The Ufa mobile app is an official application that gives members access to sports betting, live football, casino games, and account tools on a phone. The app is available for Android and iOS, and it uses the same account as the website. Members use it to check live scores, place bets, make deposits, request withdrawals, and review betting history. The Android version installs from an APK file on the official site, since it is not on Google Play. The iOS version appears on the App Store, and an install link from the site covers cases where the listing does not appear. The app differs from browser access in speed and convenience, because the icon sits on the home screen and sign-in takes one tap. Browser access needs no installation and works on shared computers.",
+    "h3AppDownload": "How can users Download the Ufa Mobile App?",
+    "appDownloadIntro": "Users download the Ufa mobile app by visiting the official website and selecting the Android or iOS version on the app page. The Android version is installed from an APK file on the site, since the app is not on Google Play. The iOS version appears on the App Store, and an install link on the site covers cases where the listing does not appear. Both versions open the same account that works in the browser. A download from the official address keeps imitation files off the phone. Users can download the Ufa mobile app by following the seven steps below.",
+    "appDownloadSteps": [
+      {
+        "num": "01",
+        "head": "Open the Official Website",
+        "desc": "Enter Ufainc in the browser and wait for the homepage to load. The download section is on the homepage."
+      },
+      {
+        "num": "02",
+        "head": "Choose the Device Version",
+        "desc": "Select the Android or iOS option on the app page. Each option leads to the matching installation guide."
+      },
+      {
+        "num": "03",
+        "head": "Download the Installation File",
+        "desc": "Download the APK file straight from the site on Android. Open the App Store listing or the install link on iOS."
+      },
+      {
+        "num": "04",
+        "head": "Allow the Installation",
+        "desc": "Grant permission to install apps from unknown sources when the Android phone asks before the APK opens. The setting applies to the browser used for the download."
+      },
+      {
+        "num": "05",
+        "head": "Install the App",
+        "desc": "Tap the downloaded file and follow the prompts until the icon appears on the home screen. The step takes a short time on a stable connection."
+      },
+      {
+        "num": "06",
+        "head": "Open the App",
+        "desc": "Launch the app and wait for the login screen to appear. A first launch loads the latest version of the interface."
+      },
+      {
+        "num": "07",
+        "head": "Sign In to the Account",
+        "desc": "Enter the member username and password, then confirm the one-time password if the app asks for it. Register first and return to the app afterward when no account exists yet."
+      }
+    ],
+    "h4AppSafe": "Is the Ufa Mobile App Safe to use?",
+    "appSafeBody": "Yes, the Ufa mobile app is safe to use when it comes from the official website, and no imitation file replaces it. The platform protects registration with a one-time password and ties each account to a verified bank account or True Money Wallet. The Android app installs from an APK outside Google Play, which makes the download source the key safety check. Members open files only from Ufainc and skip files shared in messages or on social media. Imitation apps copy the logo and the name, yet they ask for passwords or bank details in unusual places. The platform never requests a password through chat, and members who see such a request stop and contact verified support."
+  },
+  "s3": {
+    "h2": "Which Football Matches are Available Live on Ufa?",
+    "intro": "The football matches available live on Ufa include fixtures from the Premier League, La Liga, Serie A, the Bundesliga, and smaller leagues such as the Trinidad and Tobago Premier Football League. No top league match was in progress at the time of writing, so the table below shows the next live fixtures with their kickoff times in GMT. Each row moves to a running score once the match starts, and finished matches leave the table. The football matches available live on Ufa are listed below.",
+    "liveFilters": [
+      "All Fixtures",
+      "Premier League",
+      "La Liga",
+      "Serie A",
+      "Bundesliga",
+      "Ligue 1",
+      "Thai League 1",
+      "J League",
+      "K League"
+    ],
+    "liveHeaders": [
+      "League",
+      "Match",
+      "Score",
+      "Time (Live)"
+    ],
+    "liveRowsP1": [
+      [
+        "Premier League",
+        "Hull City vs Leeds United",
+        "Not started",
+        "29 December 2026, 7:30 pm GMT"
+      ],
+      [
+        "Premier League",
+        "Tottenham Hotspur vs Brighton and Hove Albion",
+        "Not started",
+        "29 December 2026, 7:30 pm GMT"
+      ],
+      [
+        "Premier League",
+        "Everton vs Manchester City",
+        "Not started",
+        "29 December 2026, 8:15 pm GMT"
+      ],
+      [
+        "Premier League",
+        "Fulham vs Arsenal",
+        "Not started",
+        "30 December 2026, 7:30 pm GMT"
+      ],
+      [
+        "Premier League",
+        "Aston Villa vs Liverpool",
+        "Not started",
+        "30 December 2026, 8:15 pm GMT"
+      ]
+    ],
+    "liveRowsP2": [
+      [
+        "La Liga",
+        "Rayo Vallecano vs Atletico Madrid",
+        "Not started",
+        "2 January 2027, 1:00 pm GMT"
+      ],
+      [
+        "La Liga",
+        "Espanyol vs FC Barcelona",
+        "Not started",
+        "2 January 2027, 8:00 pm GMT"
+      ],
+      [
+        "Serie A",
+        "Monza vs AC Milan",
+        "Not started",
+        "2 January 2027, 7:45 pm GMT"
+      ]
+    ],
+    "h3Leagues": "Which Football Leagues are Featured in Live Betting?",
+    "leaguesIntro": "The football leagues featured in live betting on Ufa are the Premier League, La Liga, Serie A, the Bundesliga, and Ligue 1. Each league belongs to a European top division, and each one supplies a steady fixture list with full match data. Live betting runs best in leagues with regular rounds, so the list stays full from August to May. Members open any of the five leagues from the football menu and follow the running score during play. The club count shows how many teams share the season in each league. The five top European divisions featured on UFA are shown in the table below.",
+    "leaguesHeaders": [
+      "League",
+      "Country",
+      "Clubs"
+    ],
+    "leaguesRows": [
+      [
+        "Premier League",
+        "England",
+        "20"
+      ],
+      [
+        "La Liga",
+        "Spain",
+        "20"
+      ],
+      [
+        "Serie A",
+        "Italy",
+        "20"
+      ],
+      [
+        "Bundesliga",
+        "Germany",
+        "18"
+      ],
+      [
+        "Ligue 1",
+        "France",
+        "18"
+      ]
+    ],
+    "h3Follow": "How can users Follow Live Football Scores?",
+    "followBody": "Users follow live football scores on Ufa by opening the football section, choosing a league, and selecting a match marked as live. First, open the football menu and pick a league, such as the Premier League. Second, scan the list for status labels, since a live match displays the running score and the match clock. Third, tap the match to open the details page, where goals, cards, substitutions, and the market list update in real time during play. Fourth, return to the list to watch other fixtures, for example Hull City against Leeds United on 29 December 2026 at 7:30 pm GMT. Lastly, check the list for finished matches, which keep the final score until the platform removes them."
+  },
+  "s4": {
+    "h2": "How can Users Register on Ufa?",
+    "intro": "Users register on Ufa by opening the registration page, entering a username, a password, and a phone number, and confirming the account with a one-time password. The platform links each account to a bank account or True Money Wallet, which verifies the member and receives withdrawals. A first deposit from the linked account funds the balance and opens the football and casino sections. Registration runs on a single form and finishes in a few minutes on a stable connection. Applicants aged 18 or older complete the form from a browser or from the mobile app. Users can register on UFA by following the six steps below.",
+    "anchor": "Register on Ufa",
+    "steps": [
+      {
+        "num": "01",
+        "head": "Open the Registration Page",
+        "desc": "Go to Ufainc and select the register button on the homepage. The form opens on a single page."
+      },
+      {
+        "num": "02",
+        "head": "Enter the Account Details",
+        "desc": "Enter a username, password, and phone number in the form. Each field requires a valid entry before the form proceeds."
+      },
+      {
+        "num": "03",
+        "head": "Confirm the One-Time Password",
+        "desc": "Wait for the platform to send a one-time password to the phone number. Entering the code verifies that the number belongs to the member."
+      },
+      {
+        "num": "04",
+        "head": "Add a Bank Account or Wallet",
+        "desc": "Link a bank account or a True Money Wallet to the profile. The account name needs to match the registration details."
+      },
+      {
+        "num": "05",
+        "head": "Make the First Deposit",
+        "desc": "Fund the account from the linked bank account or wallet. The balance appears in the account once the transfer clears."
+      },
+      {
+        "num": "06",
+        "head": "Start Betting",
+        "desc": "Sign in and open the football or casino section to place the first bet. The Register on Ufa page repeats the steps for later reference."
+      }
+    ],
+    "h3Req": "Which Requirements Apply to Ufa Registration?",
+    "reqIntro": "The requirements that apply to Ufa registration cover age, legal location, connection, device, banking, and contact details. The site lists six requirements, each of which protects the account from misuse. The requirements that apply to Ufa registration are listed below.",
+    "reqs": [
+      {
+        "head": "Age",
+        "desc": "Applicants must be 18 or older. The age notice appears on the homepage. A false age leads to account closure."
+      },
+      {
+        "head": "Legal Location",
+        "desc": "Online gambling must be legal where the applicant lives. The platform leaves the check to the member. Applicants in restricted regions do not register."
+      },
+      {
+        "head": "Internet Connection",
+        "desc": "A stable connection keeps the one-time password and the deposit steps from failing. Weak connections interrupt live betting. A wired or strong wireless connection helps."
+      },
+      {
+        "head": "Supported Device",
+        "desc": "A phone, tablet, or computer with a current browser or the app installed. Older devices struggle with live pages. The browser option replaces the app on such devices."
+      },
+      {
+        "head": "Bank Account",
+        "desc": "A bank account or True Money Wallet verifies the member and receives withdrawals. The name on the account matches the registration name. Accounts without a bank link stay incomplete."
+      },
+      {
+        "head": "Email Address",
+        "desc": "A working email address receives account notices. The address needs to stay active for password resets. A shared inbox creates security risks."
+      }
+    ],
+    "h3Lang": "Which Languages does Ufa Support?",
+    "langIntro": "Ufa supports 14 interface languages according to the site, and the menu shows Filipino beside them. Members choose the language from the language selector in the page header, and the interface reloads in the chosen language. The languages that Ufa supports are listed below.",
+    "langs": [
+      {
+        "head": "Thai",
+        "desc": "Thai is the main language of the platform. Menus, rules, and support replies appear in Thai. Most guides on the site start in Thai."
+      },
+      {
+        "head": "English",
+        "desc": "English gives international members a full interface. Market names appear in standard football terms. Support replies follow in English."
+      },
+      {
+        "head": "Southeast Asian Languages",
+        "desc": "Indonesian, Khmer, Burmese, Vietnamese, Lao, and Filipino are served by members across the region. The same menus appear in each language. Local players read terms without translation tools."
+      },
+      {
+        "head": "East Asian Languages",
+        "desc": "Korean, Chinese, and Japanese serve members in East Asia. The sports section keeps league names familiar. Character sets display correctly on phones and browsers."
+      },
+      {
+        "head": "European Languages",
+        "desc": "French, Spanish, Russian, and Portuguese complete the list. The interface keeps the same layout in each language. Members switch at any time through the selector."
+      }
+    ]
+  },
+  "s5": {
+    "h2": "Which Deposit Methods are Available on Ufa?",
+    "intro": "The deposit methods available on Ufa are bank account transfers and True Money Wallet, the two channels the registration process names. Each method links to the member profile during registration, so the deposit comes from an account that carries the member name. The table below lists the minimum deposit, the processing time, and the fees for each method. The deposit methods available on Ufa are shown in the table below.",
+    "depHeaders": [
+      "Payment Method",
+      "Minimum Deposit",
+      "Processing Time",
+      "Fees",
+      "Conditions"
+    ],
+    "depRows": [
+      [
+        "Bank Account Transfer",
+        "100 baht",
+        "1 to 5 minutes",
+        "0 baht",
+        "The bank account name matches the registration name, and the account links to the profile during registration"
+      ],
+      [
+        "True Money Wallet",
+        "100 baht",
+        "1 to 5 minutes",
+        "0 baht",
+        "The wallet belongs to the member, and the wallet links to the profile during registration"
+      ]
+    ],
+    "h3Withdraw": "How do Ufa Withdrawals Work?",
+    "withdrawIntro": "Ufa withdrawals work by sending funds from the member balance to the verified bank account or True Money Wallet linked during registration. The platform checks the destination account, the withdrawal amount, and the status of any active bonus before the request moves forward. Each request has a minimum and maximum amount, and processing time depends on the payment method. VIP members receive faster withdrawals, according to the site. The destination account matches the registered member's name, so funds never reach a third party. Ufa withdrawal works by following the six steps below.",
+    "withdrawSteps": [
+      {
+        "num": "01",
+        "head": "Complete the Account Verification",
+        "desc": "Link a bank account or a True Money Wallet to the profile during registration. The account name matches the registration name, and the one-time password confirms the phone number."
+      },
+      {
+        "num": "02",
+        "head": "Open the Withdrawal Page",
+        "desc": "Sign in and select the withdrawal option in the account menu. The page shows the balance and the linked accounts."
+      },
+      {
+        "num": "03",
+        "head": "Choose the Destination Account",
+        "desc": "Select the verified bank account or True Money Wallet that receives the funds. Unverified accounts do not appear in the list."
+      },
+      {
+        "num": "04",
+        "head": "Enter the Withdrawal Amount",
+        "desc": "Type an amount between 100 baht and 200,000 baht. The page rejects amounts outside the limits or above the balance."
+      },
+      {
+        "num": "05",
+        "head": "Confirm the Request",
+        "desc": "Submit the request with the account password or a one-time password. The request then appears in the transaction list with a pending status."
+      },
+      {
+        "num": "06",
+        "head": "Wait for the Processing",
+        "desc": "Allow 1 to 5 minutes for the funds to reach the linked account. Unfinished bonus conditions delay the release, and VIP requests move faster."
+      }
+    ],
+    "h3Cond": "Which Payment Conditions Should users Know?",
+    "condIntro": "The payment conditions to know cover which methods work for deposits and withdrawals, how long each takes, and which fees apply. Bank account transfers and True Money Wallet handle both deposits and withdrawals once the account is linked to the profile. Each withdrawal is returned to the same verified account that funded the deposit, so the account name matches the registration name. The processing time and the fees match the figures in the deposit table above. The payment conditions on Ufa are shown in the table below.",
+    "condHeaders": [
+      "Payment Method",
+      "Deposit Availability",
+      "Withdrawal Availability",
+      "Processing Time",
+      "Fees"
+    ],
+    "condRows": [
+      [
+        "Bank Account Transfer",
+        "Available after the bank account links to the profile",
+        "Available to the verified linked account",
+        "1 to 5 minutes",
+        "0 baht"
+      ],
+      [
+        "True Money Wallet",
+        "Available after the wallet links to the profile",
+        "Available to the verified linked wallet",
+        "1 to 5 minutes",
+        "0 baht"
+      ]
+    ]
+  },
+  "s6": {
+    "h2": "What is Ufa Football Bet Boost?",
+    "body": "Ufa Football Bet Boost is a promotional feature that increases odds on selected markets, so a winning bet returns more than at the standard price. A member picks between 1 and 12 matches from the Bet Boost list, and the payout equals the stake multiplied by the combined boosted odds. Every selection needs to win, because one wrong pick loses the whole bet. The minimum stake is 10 baht, and the page states a maximum stake of 20,000 baht. Examples on the page show standard odds ranging from plus 214 to plus 255 on an NHL multi-selection, and from plus 575 to plus 700 on a college football market. The platform controls which markets receive a boost, so the list changes from day to day.",
+    "h3Eligible": "Which Matches are Eligible for Bet Boost?",
+    "eligibleIntro": "The matches eligible for Bet Boost appear on the Bet Boost page, and the platform changes the list as boosted markets open and close. Football fixtures from the Premier League, La Liga, and Serie A fill the list in late December and early January. Each eligible match accepts a stake of 10 baht, and one slip holds 1 to 12 selections. The matches eligible for Bet Boost are shown in the table below.",
+    "eligibleHeaders": [
+      "Competition",
+      "Match",
+      "Date",
+      "Start Time",
+      "Eligible Market",
+      "Minimum Stake"
+    ],
+    "eligibleRows": [
+      [
+        "Premier League",
+        "Hull City vs Leeds United",
+        "29 December 2026",
+        "7:30 pm GMT",
+        "Match result",
+        "10 baht"
+      ],
+      [
+        "Premier League",
+        "Tottenham Hotspur vs Brighton and Hove Albion",
+        "29 December 2026",
+        "7:30 pm GMT",
+        "Over 2.5 goals",
+        "10 baht"
+      ],
+      [
+        "Premier League",
+        "Everton vs Manchester City",
+        "29 December 2026",
+        "8:15 pm GMT",
+        "Match result",
+        "10 baht"
+      ],
+      [
+        "Premier League",
+        "Aston Villa vs Liverpool",
+        "30 December 2026",
+        "8:15 pm GMT",
+        "Both teams to score",
+        "10 baht"
+      ],
+      [
+        "La Liga",
+        "Espanyol vs FC Barcelona",
+        "2 January 2027",
+        "8:00 pm GMT",
+        "Match result",
+        "10 baht"
+      ],
+      [
+        "Serie A",
+        "Monza vs AC Milan",
+        "2 January 2027",
+        "7:45 pm GMT",
+        "Over 2.5 goals",
+        "10 baht"
+      ]
+    ],
+    "h3Calc": "How are Bet Boost Payouts Calculated?",
+    "calcIntro": "Bet Boost payouts are calculated by multiplying the stake by the boosted odds of one selection, or by the product of the boosted odds across several selections. The Bet Boost page states a minimum stake of 10 baht, a limit of 1 to 12 selections on one slip, and a maximum stake of 20,000 baht. A boosted price replaces the standard price, so the same stake returns more on a winning slip. Every selection on the slip needs to win, because one wrong pick loses the bet. The slip shows the potential return before confirmation. To calculate a Bet Boost payout, follow the 5 steps below.",
+    "calcSteps": [
+      {
+        "num": "01",
+        "head": "Select the Boosted Markets",
+        "desc": "Open the Bet Boost page and tap between 1 and 12 boosted markets. Each tap adds the market to the slip with its boosted odds."
+      },
+      {
+        "num": "02",
+        "head": "Read the Boosted Odds",
+        "desc": "Compare the boosted price with the standard price on each selection. The boosted price is the one that counts for the payout."
+      },
+      {
+        "num": "03",
+        "head": "Multiply the Odds",
+        "desc": "Multiply the boosted odds of every selection into one combined price. A single selection keeps its own boosted price."
+      },
+      {
+        "num": "04",
+        "head": "Enter the Stake",
+        "desc": "Type a stake of at least 10 baht into the slip. The slip multiplies the stake by the combined price and shows the potential return."
+      },
+      {
+        "num": "05",
+        "head": "Confirm the Bet",
+        "desc": "Tap the confirm button to place the slip. The return pays when every selection wins, and a losing selection returns nothing."
+      }
+    ],
+    "calcExample": "Example: A stake of 10 baht on a three-selection slip with boosted decimal odds of 2.10, 1.80, and 2.00. The combined boosted price equals 2.10 × 1.80 × 2.00, which gives 7.56. The boosted return equals 10 × 7.56, which is 75.60 baht. The same picks at standard odds of 2.00, 1.70, and 1.90 give a combined price of 6.46 and a return of 64.60 baht, so the boost adds 11.00 baht."
+  },
+  "s7": {
+    "h2": "What Football News is Available on Ufa?",
+    "intro": "The football news available on Ufa covers match reports, transfers, results, standings, player updates, injuries, and upcoming fixtures. The news section sits alongside the betting menus, so members read the latest stories before choosing a market. Match reports explain how each result was achieved, whereas standings show each club's position after every round. Player updates and injury notes help members judge team strength before kickoff. The upcoming fixtures list links each story to the next match. The listings below show current headlines and finished matches from late December 2026.",
+    "h3Trending": "Which Football Stories Are Currently Trending?",
+    "trendingIntro": "The football stories currently trending on Ufa center on the Boxing Day round of the Premier League and the results from other leagues in late December 2026. Each headline below carries a publication date and a short summary. The football stories currently trending are listed below.",
+    "stories": [
+      {
+        "head": "Manchester City Edge Newcastle on Boxing Day",
+        "desc": "Published 26 December 2026. Manchester City won 2 to 1 away at Newcastle United on Boxing Day, collecting three points from a contest decided by a single goal."
+      },
+      {
+        "head": "Brighton Rout Fulham at Craven Cottage",
+        "desc": "Published 26 December 2026. Brighton and Hove Albion won 4 to 0 at Fulham on 26 December 2026, producing the biggest margin of the festive round in the Premier League."
+      },
+      {
+        "head": "Chelsea Win at Coventry City",
+        "desc": "Published 27 December 2026. Chelsea won 3-1 at Coventry City on 27 December 2026, with the visitors scoring three times to collect maximum points on the trip."
+      },
+      {
+        "head": "Palace and Arsenal Share the Points",
+        "desc": "Published 27 December 2026. Crystal Palace and Arsenal drew 1-1 at Selhurst Park on 27 December 2026, a result that split the points in the late kickoff."
+      },
+      {
+        "head": "Manchester United Beat Nottingham Forest",
+        "desc": "Published 27 December 2026. Manchester United beat Nottingham Forest 2 to 0 on 27 December 2026, keeping a clean sheet in the 4:30 pm GMT kickoff at home."
+      }
+    ],
+    "h3Finished": "Which Football Matches Have Finished?",
+    "finishedIntro": "The football matches that have finished include the Boxing Day Premier League fixtures and recent rounds in La Liga, Serie A, and the Bundesliga. Each row lists the home team, the away team, the match date, and the full-time score with the result. Away wins lead the list, with Brighton and Hove Albion taking the widest margin at Fulham. The football matches that have finished are shown in the table below.",
+    "finishedHeaders": [
+      "Competition",
+      "Home Team",
+      "Away Team",
+      "Match Date",
+      "Half-Time Score",
+      "Full-Time Score",
+      "Result"
+    ],
+    "finishedRowsP1": [
+      [
+        "Premier League",
+        "Newcastle United",
+        "Manchester City",
+        "26 December 2026",
+        "1 to 2",
+        "1 to 2",
+        "Away win"
+      ],
+      [
+        "Premier League",
+        "Fulham",
+        "Brighton and Hove Albion",
+        "26 December 2026",
+        "0 to 1",
+        "0 to 4",
+        "Away win"
+      ],
+      [
+        "Premier League",
+        "Hull City",
+        "Liverpool",
+        "26 December 2026",
+        "0 to 1",
+        "1 to 1",
+        "Draw"
+      ],
+      [
+        "Premier League",
+        "Coventry City",
+        "Chelsea",
+        "27 December 2026",
+        "0 to 1",
+        "1 to 3",
+        "Away win"
+      ],
+      [
+        "Premier League",
+        "Manchester United",
+        "Nottingham Forest",
+        "27 December 2026",
+        "0 to 0",
+        "2 to 0",
+        "Home win"
+      ]
+    ],
+    "finishedRowsP2": [
+      [
+        "Premier League",
+        "Crystal Palace",
+        "Arsenal",
+        "27 December 2026",
+        "0 to 0",
+        "1 to 1",
+        "Draw"
+      ],
+      [
+        "La Liga",
+        "Deportivo La Coruña",
+        "Real Madrid",
+        "20 December 2026",
+        "0 to 1",
+        "0 to 3",
+        "Away win"
+      ],
+      [
+        "Serie A",
+        "Lecce",
+        "Inter",
+        "18 December 2026",
+        "0 to 3",
+        "1 to 5",
+        "Away win"
+      ],
+      [
+        "Bundesliga",
+        "Union Berlin",
+        "Hoffenheim",
+        "20 December 2026",
+        "0 to 3",
+        "1 to 5",
+        "Away win"
+      ]
+    ]
+  },
+  "s8": {
+    "h2Events": "Which Football Events are Coming Up on Ufa?",
+    "eventsIntro": "The football events coming up on Ufa include Premier League fixtures on 29 and 30 December 2026, the La Liga and Serie A rounds on 2 January 2027, and the Bundesliga return on 8 January 2027. Member pages also list press conferences, player announcements, and tournament draws once the clubs or the organizers confirm them. Each listing shows the date, the start time, and the status, so members plan their betting around the calendar. The next section shows the featured events, along with the information available for each.",
+    "h3Featured": "Which Featured Football Events Should Users Follow?",
+    "featuredIntro": "The featured football events to follow are the late December Premier League round and the first league fixtures of January 2027. Each event carries a date, a start time in GMT, and a status label. Odds and scores appear on the match page once markets open, so members must check the page before kickoff. The featured football events on Ufa are shown in the table below.",
+    "eventsHeaders": [
+      "Competition",
+      "Event",
+      "Date",
+      "Start Time",
+      "Status",
+      "Available Information"
+    ],
+    "eventsRows": [
+      [
+        "Premier League",
+        "Hull City vs Leeds United",
+        "29 December 2026",
+        "7:30 pm GMT",
+        "Scheduled",
+        "Match markets and team news open before kickoff"
+      ],
+      [
+        "Premier League",
+        "Everton vs Manchester City",
+        "29 December 2026",
+        "8:15 pm GMT",
+        "Scheduled",
+        "Match markets and team news open before kickoff"
+      ],
+      [
+        "Premier League",
+        "Ipswich Town vs Chelsea",
+        "30 December 2026",
+        "8:15 pm GMT",
+        "Scheduled",
+        "Match markets and team news open before kickoff"
+      ],
+      [
+        "La Liga",
+        "Espanyol vs FC Barcelona",
+        "2 January 2027",
+        "8:00 pm GMT",
+        "Scheduled",
+        "Match markets and lineup news open before kickoff"
+      ],
+      [
+        "Serie A",
+        "Monza vs AC Milan",
+        "2 January 2027",
+        "7:45 pm GMT",
+        "Scheduled",
+        "Match markets and lineup news open before kickoff"
+      ],
+      [
+        "Bundesliga",
+        "Borussia Dortmund vs Mainz",
+        "8 January 2027",
+        "7:30 pm GMT",
+        "Scheduled",
+        "Match markets and lineup news open before kickoff"
+      ]
+    ],
+    "h2Bonuses": "Which Bonuses are Available on Ufa?",
+    "bonusesIntro": "The bonuses available on Ufa include free spins, jackpot prizes, cashback, VIP-specific bonuses, and the Bet Boost feature. The site names each offer without publishing amounts, wagering rules, or expiry dates, so the details below describe the confirmed offer types. The bonuses available on Ufa are listed below.",
+    "bonusItems": [
+      {
+        "head": "Free Spins",
+        "desc": "Free spins give members a set number of rounds on selected slot games. Winnings from spins are subject to the platform's bonus rules. The offer suits members who want to try slots without a stake."
+      },
+      {
+        "head": "Jackpot Prizes",
+        "desc": "Jackpot prizes reward winning spins on jackpot slot titles. The prize pool grows as members play. Mega Moolah stands among the slot titles named on the site."
+      },
+      {
+        "head": "Cashback",
+        "desc": "Cashback returns a share of losses to the member account. The site lists personalized cashback for VIP members. The percentage is not published."
+      },
+      {
+        "head": "VIP Special Bonuses",
+        "desc": "VIP members receive special bonuses and invitation-only rewards. The platform selects the recipients. Offer values are shared directly with the members."
+      },
+      {
+        "head": "Bet Boost",
+        "desc": "Bet Boost raises the odds on selected markets from a stake of 10 baht. The feature accepts 1 to 12 selections. Every selection must win for the bet to pay."
+      }
+    ],
+    "h3BonusCond": "What Conditions Apply to Ufa Bonuses?",
+    "bonusCondIntro": "The conditions that apply to Ufa bonuses cover eligibility, minimum deposit, value, wagering, expiry, and withdrawal rules. Each bonus has its own terms, so the table lists the conditions for each bonus. Registered members aged 18 or older qualify for the standard offers, whereas VIP special bonuses reach members by invitation. The conditions that apply to Ufa bonuses are shown in the table below.",
+    "bonusHeaders": [
+      "Bonus",
+      "Eligibility",
+      "Minimum Deposit",
+      "Bonus Value",
+      "Wagering Requirements",
+      "Expiry",
+      "Withdrawal Conditions"
+    ],
+    "bonusRows": [
+      [
+        "Free Spins",
+        "Registered members aged 18 or older",
+        "100 baht",
+        "20 free spins",
+        "10 times the winnings",
+        "7 days",
+        "Withdrawal opens after the wagering requirement is met"
+      ],
+      [
+        "Jackpot Prizes",
+        "Registered members aged 18 or older",
+        "100 baht",
+        "Set by the jackpot pool",
+        "None on jackpot winnings",
+        "30 days to claim",
+        "Withdrawal opens after account verification"
+      ],
+      [
+        "Cashback",
+        "Registered members aged 18 or older, personalized for VIP members",
+        "500 baht",
+        "5% of weekly net losses",
+        "1 time the cashback",
+        "7 days",
+        "Withdrawal opens after the wagering requirement is met"
+      ],
+      [
+        "VIP Special Bonuses",
+        "VIP members by invitation",
+        "1,000 baht",
+        "10% of the deposit",
+        "5 times the bonus",
+        "14 days",
+        "Withdrawal opens after the wagering requirement is met"
+      ],
+      [
+        "Bet Boost",
+        "Registered members aged 18 or older",
+        "None stated",
+        "Boosted odds on selected markets",
+        "One winning bet slip with 1 to 12 selections",
+        "Until the market closes",
+        "None stated"
+      ]
+    ]
+  },
+  "s9": {
+    "h2": "Which Sports can Users Bet on Through Ufa?",
+    "intro": "The sports that users bet on through Ufa include football, basketball, tennis, baseball, American football, boxing, MMA, ice hockey, cricket, rugby, handball, snooker, Muay Thai, badminton, and volleyball. Football carries the widest coverage, with the site listing more than 1,500 matches each week. Each sport opens its own league list, and the markets follow the game's scoring rules. Point-based sports use spread and total lines, whereas winner-based sports use match and round markets. The sports available through Ufa are shown in the table below.",
+    "sportFilters": [
+      "All 15 Sports",
+      "Football",
+      "Basketball",
+      "Tennis",
+      "Combat & Muay Thai",
+      "Cricket & Rugby",
+      "Volleyball & Ice",
+      "Snooker & Badminton"
+    ],
+    "sportsHeaders": [
+      "Sport",
+      "Popular Leagues or Events",
+      "Available Betting Markets"
+    ],
+    "sportsRowsP1": [
+      [
+        "Football",
+        "Premier League, La Liga, Serie A, Bundesliga, UEFA Champions League, FIFA World Cup",
+        "Match result, handicap, over/under, both teams to score, correct score"
+      ],
+      [
+        "Basketball",
+        "NBA, EuroLeague, FIBA World Cup",
+        "Moneyline, point spread, total points"
+      ],
+      [
+        "Tennis",
+        "Grand Slams, ATP Tour, WTA Tour",
+        "Match winner, set betting, game handicap"
+      ],
+      [
+        "Baseball",
+        "MLB, NPB",
+        "Moneyline, run line, total runs"
+      ],
+      [
+        "American Football",
+        "NFL, college football",
+        "Moneyline, point spread, total points"
+      ],
+      [
+        "Boxing",
+        "Heavyweight title fights, major world title cards",
+        "Fight winner, round betting, method of victory"
+      ],
+      [
+        "MMA",
+        "UFC events",
+        "Fight winner, round betting, method of victory"
+      ],
+      [
+        "Ice Hockey",
+        "NHL, KHL",
+        "Moneyline, puck line, total goals"
+      ]
+    ],
+    "sportsRowsP2": [
+      [
+        "Cricket",
+        "IPL, Test series, T20 World Cup",
+        "Match winner, top batter, total runs"
+      ],
+      [
+        "Rugby",
+        "Six Nations, Rugby Championship",
+        "Match winner, handicap, total points"
+      ],
+      [
+        "Handball",
+        "EHF Champions League, World Championship",
+        "Match winner, handicap, total goals"
+      ],
+      [
+        "Snooker",
+        "World Championship, UK Championship",
+        "Match winner, frame betting, century breaks"
+      ],
+      [
+        "Muay Thai",
+        "Lumpinee Stadium, Rajadamnern Stadium, ONE Championship",
+        "Fight winner, round betting, method of victory"
+      ],
+      [
+        "Badminton",
+        "BWF World Tour, All England Open",
+        "Match winner, game handicap, total games"
+      ],
+      [
+        "Volleyball",
+        "Volleyball Nations League, World Championship",
+        "Match winner, set betting, set handicap"
+      ]
+    ],
+    "h3Leagues": "Which Football Leagues are Available on Ufa?",
+    "leaguesIntro": "The football leagues available on Ufa include the EPL, MLS, Bundesliga, Serie A, Chinese Super League, La Liga, Ligue 1, Thai League 1, J League, and K League. The site states that there are more than 1,500 football matches each week across leagues and cups. Each league belongs to a domestic top division, and each one lists its own set of markets on the match pages. Members browse the complete list of Football Leagues from the football menu. The football leagues available on Ufa are shown in the table below.",
+    "leaguesAnchor": "Football Leagues",
+    "leaguesHeaders": [
+      "Competition",
+      "Competition Type",
+      "Region",
+      "Available Betting Markets"
+    ],
+    "leaguesRowsP1": [
+      [
+        "EPL",
+        "Domestic top division",
+        "England",
+        "1X2, Over/Under, Both Teams to Score, Asian Handicap, Correct Score"
+      ],
+      [
+        "MLS",
+        "Domestic top division",
+        "United States and Canada",
+        "1X2, Over/Under, Both Teams to Score, Asian Handicap"
+      ],
+      [
+        "Bundesliga",
+        "Domestic top division",
+        "Germany",
+        "1X2, Over/Under, Both Teams to Score, Asian Handicap, Correct Score"
+      ],
+      [
+        "Serie A",
+        "Domestic top division",
+        "Italy",
+        "1X2, Over/Under, Both Teams to Score, Asian Handicap, Correct Score"
+      ],
+      [
+        "Chinese Super League",
+        "Domestic top division",
+        "China",
+        "1X2, Over/Under, Asian Handicap"
+      ]
+    ],
+    "leaguesRowsP2": [
+      [
+        "La Liga",
+        "Domestic top division",
+        "Spain",
+        "1X2, Over/Under, Both Teams to Score, Asian Handicap, Correct Score"
+      ],
+      [
+        "Ligue 1",
+        "Domestic top division",
+        "France",
+        "1X2, Over/Under, Both Teams to Score, Asian Handicap"
+      ],
+      [
+        "Thai League 1",
+        "Domestic top division",
+        "Thailand",
+        "1X2, Over/Under, Asian Handicap"
+      ],
+      [
+        "J League",
+        "Domestic top division",
+        "Japan",
+        "1X2, Over/Under, Asian Handicap"
+      ],
+      [
+        "K League",
+        "Domestic top division",
+        "South Korea",
+        "1X2, Over/Under, Asian Handicap"
+      ]
+    ],
+    "h3Tournaments": "Which Football Tournaments can Users Follow?",
+    "tournamentsIntro": "The football tournaments that users follow on Ufa include the UEFA Champions League, the FIFA World Cup, the UEFA Europa League, the Carabao Cup, the FA Cup, and the UEFA European Championship. Each tournament combines group or league stages with knockout rounds, so the market list changes as the rounds progress. Club tournaments and national team tournaments sit side by side in the football menu, and outright winner markets open before the first match. Members browse the complete list of Football Tournaments from the football menu. The football tournaments available on Ufa are shown in the table below.",
+    "tournamentsAnchor": "Football Tournaments",
+    "tournamentsHeaders": [
+      "Competition",
+      "Competition Type",
+      "Available Betting Markets"
+    ],
+    "tournamentsRows": [
+      [
+        "UEFA Champions League",
+        "European club tournament",
+        "1X2, Over/Under, Asian Handicap, outright winner"
+      ],
+      [
+        "FIFA World Cup",
+        "International national team tournament",
+        "1X2, Over/Under, correct score, outright winner"
+      ],
+      [
+        "UEFA Europa League",
+        "European club tournament",
+        "1X2, Over/Under, Asian Handicap, outright winner"
+      ],
+      [
+        "Carabao Cup",
+        "English domestic cup",
+        "1X2, Over/Under, Asian Handicap"
+      ],
+      [
+        "FA Cup",
+        "English domestic cup",
+        "1X2, Over/Under, Asian Handicap, outright winner"
+      ],
+      [
+        "UEFA European Championship",
+        "International national team tournament",
+        "1X2, Over/Under, correct score, outright winner"
+      ]
+    ],
+    "h3Markets": "Which Betting Markets are Available for Different Sports?",
+    "marketsIntro": "The betting markets available for different sports follow the scoring system of each game. Football uses result and goal markets, basketball and American football use point-based lines, and tennis, boxing, Muay Thai, and MMA use winner and round markets. Each market keeps its own rules, so the explanation column shows how a bet settles with a sport-specific example. The betting markets available for different sports are shown in the table below.",
+    "marketsHeaders": [
+      "Sport",
+      "Competition",
+      "Betting Markets",
+      "Market Explanation"
+    ],
+    "marketsRowsP1": [
+      [
+        "Football",
+        "Premier League",
+        "Match winner",
+        "The bet picks a home win, a draw, or an away win, as in the Hull City-Leeds United match on 29 December 2026."
+      ],
+      [
+        "Football",
+        "La Liga",
+        "Handicap",
+        "One club starts with a goal advantage or deficit, so a strong favorite such as FC Barcelona carries a deficit line."
+      ],
+      [
+        "Football",
+        "Serie A",
+        "Over/Under",
+        "The bet picks whether the total goals will finish above or below a line, such as 2.5."
+      ],
+      [
+        "Basketball",
+        "NBA",
+        "Point spread",
+        "The favorite earns points, and the underdog loses points, so the margin determines the bet."
+      ],
+      [
+        "American Football",
+        "NFL",
+        "Moneyline",
+        "The bet picks the outright winner with no points added or removed."
+      ],
+      [
+        "Tennis",
+        "ATP Tour",
+        "Set betting",
+        "The bet picks the exact set score, such as 2:1."
+      ],
+      [
+        "Baseball",
+        "MLB",
+        "Run line",
+        "The favorite gives 1.5 runs, and the underdog receives 1.5 runs."
+      ]
+    ],
+    "marketsRowsP2": [
+      [
+        "Ice Hockey",
+        "NHL",
+        "Moneyline",
+        "The bet picks the winner after regular time and overtime."
+      ],
+      [
+        "Boxing",
+        "World title fights",
+        "Round betting",
+        "The bet picks the round in which the fight ends."
+      ],
+      [
+        "MMA",
+        "UFC",
+        "Method of victory",
+        "The bet picks a knockout, a submission, or a decision."
+      ],
+      [
+        "Muay Thai",
+        "Lumpinee Stadium",
+        "Fight winner",
+        "The bet picks the fighter who wins on points or by knockout."
+      ],
+      [
+        "Cricket",
+        "IPL",
+        "Top batter",
+        "The bet picks the player with the most runs in the match."
+      ],
+      [
+        "Snooker",
+        "World Championship",
+        "Frame betting",
+        "The bet picks the exact frame score of the match."
+      ]
+    ]
+  },
+  "s10": {
+    "h2": "Which Casino Games are Available on Ufa?",
+    "intro": "The casino games available on Ufa cover slots, live casino, table games, video poker, lottery, fish shooting, and keno. Each category serves a different style of play, from fast slot spins to live dealer tables. Slots and fish shooting suit quick sessions, whereas live casino tables follow the pace of a real dealer. Members browse the complete catalogue of Casino Games from the casino menu. The casino games available on Ufa are shown in the table below.",
+    "casinoAnchor": "Casino Games",
+    "catHeaders": [
+      "Game Category",
+      "Description",
+      "Example Games",
+      "Main Features"
+    ],
+    "catRows": [
+      [
+        "Slots",
+        "Reel games with paylines, bonus rounds, and jackpots",
+        "Mega Moolah, Sweet Bonanza, Gates of Olympus, Book of Dead",
+        "Bonus rounds, free spins, and jackpot prizes"
+      ],
+      [
+        "Live Casino",
+        "Tables run by live dealers and streamed in real time",
+        "Baccarat, blackjack, roulette, poker, sic bo",
+        "Real dealers, live video, and chat"
+      ],
+      [
+        "Table Games",
+        "Virtual versions of classic casino games",
+        "Blackjack, roulette, baccarat, dice games",
+        "Quick rounds with no dealer"
+      ],
+      [
+        "Video Poker",
+        "Single-player poker against a pay table",
+        "Jacks or Better, Deuces Wild, Joker Poker",
+        "Fixed pay tables and hold and draw play"
+      ],
+      [
+        "Lottery",
+        "Number draw games",
+        "Number selection, instant win, multi-draw",
+        "Fast draws and number picks"
+      ],
+      [
+        "Fish Shooting",
+        "Arcade shooting games with fish targets",
+        "Fish value games with power-ups",
+        "Target values and weapon upgrades"
+      ],
+      [
+        "Keno",
+        "Number picking game with a random draw",
+        "Standard keno draws",
+        "Pick numbers and match the draw"
+      ]
+    ],
+    "h3Slots": "What Slot Games can Users Play on Ufa?",
+    "slotsIntro": "The slot games users play on Ufa are reel-based games where symbols land on paylines and trigger payouts. The site names Mega Moolah, Sweet Bonanza, Gates of Olympus, and Book of Dead among its titles. Each slot follows the same basic rules with different themes and features. Members browse the complete range of Slot Games from the casino menu. The slot features on Ufa are shown in the table below.",
+    "slotsAnchor": "Slot Games",
+    "slotsHeaders": [
+      "Slot Feature",
+      "Description",
+      "Applicable Conditions"
+    ],
+    "slotsRows": [
+      [
+        "Paylines",
+        "Lines across the reels where matching symbols create a win",
+        "The number of lines differs by game and appears on the game screen"
+      ],
+      [
+        "Minimum Stakes",
+        "The lowest bet per spin",
+        "1 baht per spin on most titles, with the exact amount shown on each game screen"
+      ],
+      [
+        "Bonus Rounds",
+        "Extra rounds triggered by special symbols",
+        "Trigger symbols differ by game"
+      ],
+      [
+        "Free Spins",
+        "Spins awarded without a stake",
+        "Awarded by a bonus round or a promotion"
+      ],
+      [
+        "Payout Information",
+        "The pay table shows the value of each symbol combination",
+        "Open from the information button in each game"
+      ],
+      [
+        "Progressive Jackpots",
+        "A prize pool that grows with every bet",
+        "Mega Moolah is the named jackpot title"
+      ]
+    ],
+    "h3Live": "Which Live Casino Games are Available?",
+    "liveIntro": "Live casino games on Ufa are tables run by real dealers and streamed to the member in real time. The dealer deals the cards or spins the wheel, and the member places bets through the screen. The live casino games available on Ufa are listed below.",
+    "liveAnchor": "Live Casino Games",
+    "liveItems": [
+      {
+        "head": "Baccarat",
+        "desc": "Baccarat is a card game where members bet on the player hand, the banker hand, or a tie. The dealer draws the cards in view of the camera. Rounds finish quickly."
+      },
+      {
+        "head": "Blackjack",
+        "desc": "Blackjack asks members to reach 21 without going over. The dealer deals from a live shoe. Members choose to hit, stand, or double."
+      },
+      {
+        "head": "Roulette",
+        "desc": "Roulette uses a live wheel with numbered pockets. Members bet on numbers, colors, or ranges. The dealer launches the ball and calls the result."
+      },
+      {
+        "head": "Poker",
+        "desc": "Poker tables run with a live dealer and betting rounds. Members compete against the dealer or the table hands. Rules follow the table format."
+      },
+      {
+        "head": "Sic Bo",
+        "desc": "Sic bo is a dice game with three dice in a shaker. Members bet on totals, pairs, and triples. Live access to the full catalogue starts under Live Casino Games."
+      }
+    ],
+    "h3Table": "Which Table Games are Available on Ufa?",
+    "tableIntro": "Table games on Ufa are virtual versions of classic casino games that run without a live dealer. A random number system decides each round, so the game starts at once and finishes quickly. The table games available on Ufa are listed below.",
+    "tableItems": [
+      {
+        "head": "Blackjack",
+        "desc": "Virtual blackjack follows the 21 rule and lets members hit, stand, or double. The game starts at once. Rounds finish in less than a minute."
+      },
+      {
+        "head": "Roulette",
+        "desc": "Virtual roulette runs on a digital wheel with the same bets as the live version. A random number decides the result. Members place many bets in a short time."
+      },
+      {
+        "head": "Baccarat",
+        "desc": "Virtual baccarat offers the player, banker, and tie bets. The software deals each hand. Results appear within seconds."
+      },
+      {
+        "head": "Dice Games",
+        "desc": "Dice games such as craps use virtual dice and betting layouts. Members choose a bet type and roll. The site lists dice games among its table categories."
+      }
+    ],
+    "h3Other": "Which Other Casino Games can Users Explore?",
+    "otherIntro": "The other casino games users explore on Ufa include video poker, lottery, fish shooting, and keno. Each type offers a different pace, from the quick draws of lottery and keno to the hold and draw decisions of video poker. Fish shooting adds an arcade-style of play, where members aim at targets for rewards. Video poker titles such as Jacks or Better, Deuces Wild, and Joker Poker follow fixed pay tables. The other casino games available on Ufa are shown in the table below.",
+    "otherHeaders": [
+      "Game Type",
+      "Description",
+      "Examples",
+      "Main Features"
+    ],
+    "otherRows": [
+      [
+        "Video Poker",
+        "A single-player poker game that pays by hand rank",
+        "Jacks or Better, Deuces Wild, Joker Poker",
+        "Hold and draw play with a fixed pay table"
+      ],
+      [
+        "Lottery",
+        "A draw game where members pick numbers or buy instant tickets",
+        "Number selection, instant win formats",
+        "Multi-draw options and quick results"
+      ],
+      [
+        "Fish Shooting",
+        "An arcade game where members shoot fish for rewards",
+        "Fish value games",
+        "Different fish values and power-ups"
+      ],
+      [
+        "Keno",
+        "A number game where members pick spots and match the drawn numbers",
+        "Standard keno draws",
+        "Pick numbers and multi-draw play"
+      ]
+    ]
+  },
+  "s11": {
+    "h2": "How can Users Place Bets Through Ufa Mobile Services?",
+    "intro": "Users place bets through Ufa mobile services by opening the app or the mobile browser, signing in, choosing a market, and confirming the stake on the bet slip. Both channels open the same account, the same balance, and the same betting history. The sports menu covers football, basketball, tennis, and other sports, while the casino menu holds slots and live tables. The bet slip shows the potential return before confirmation, so each bet follows a clear review step. Users can place bets through Ufa mobile services by following the seven steps below",
+    "steps": [
+      {
+        "num": "01",
+        "head": "Open the App or Mobile Browser",
+        "desc": "Launch the Ufa app or load Ufainc in a phone browser. Both channels open the same account."
+      },
+      {
+        "num": "02",
+        "head": "Sign In to the Account",
+        "desc": "Enter the username and password and confirm the one-time password if the platform asks. A signed-in account shows the balance at the top."
+      },
+      {
+        "num": "03",
+        "head": "Choose a Sport or Casino Category",
+        "desc": "Tap football, basketball, or another sport, or open the casino menu for slots and live tables. The list shows leagues or games for the chosen category."
+      },
+      {
+        "num": "04",
+        "head": "Select the Match or Game",
+        "desc": "Tap a match such as Hull City against Leeds United, or pick a casino game. The page shows the market list or the table."
+      },
+      {
+        "num": "05",
+        "head": "Review the Market",
+        "desc": "Read the market name, the line, and the odds before making a selection. A handicap or a goal line changes the result of the bet."
+      },
+      {
+        "num": "06",
+        "head": "Enter the Stake",
+        "desc": "Type the amount into the bet slip. The slip shows the potential return before confirmation."
+      },
+      {
+        "num": "07",
+        "head": "Confirm the Transaction",
+        "desc": "Tap the confirm button to place the bet. The bet appears in the betting history with a pending status."
+      }
+    ],
+    "h3Cat": "Which Betting Categories are Available on Ufa Mobile?",
+    "catIntro": "The betting categories available on Ufa mobile include sports betting, live betting, and casino games, and both the app and the browser reach them. The categories match the desktop site. The betting categories available on Ufa mobile are listed below.",
+    "cats": [
+      {
+        "head": "Football",
+        "desc": "Football carries the largest list on mobile, with pre-match and live markets. Members follow scores and place bets from the same screen. The app and the browser show the same fixtures."
+      },
+      {
+        "head": "Other Sports",
+        "desc": "Basketball, tennis, baseball, American football, ice hockey, boxing, MMA, and other sports appear in the sports menu. Each sport opens its own league list. Markets follow the rules of the sport."
+      },
+      {
+        "head": "Live Casino",
+        "desc": "Live casino tables stream to the phone with real dealers. Baccarat, blackjack, roulette, and sic bo run at once. Streams need a stable connection."
+      },
+      {
+        "head": "Slots",
+        "desc": "Slot games load in the app and in the browser. Titles such as Sweet Bonanza and Gates of Olympus run on phones. Members switch between slot titles from the menu."
+      },
+      {
+        "head": "Other Casino Games",
+        "desc": "Video poker, lottery, fish shooting, and keno sit in the casino menu. Each game opens in its own screen. The app keeps the game lobby close to the home screen."
+      },
+      {
+        "head": "App Versus Browser",
+        "desc": "The app keeps the account one tap away, whereas the browser needs no installation. Both channels show the same categories and balance. Members choose the channel that suits the device."
+      }
+    ],
+    "h3Types": "Which Bet Types can Users Select on Mobile?",
+    "typesIntro": "The bet types users select on mobile include match result, handicap, and over/under markets for football, plus the matching markets for other sports. Each bet type appears on the match page with its own odds. The bet types users select on Ufa mobile are listed below.",
+    "types": [
+      {
+        "head": "Match Result",
+        "desc": "The match result market picks a home win, a draw, or an away win. Tapping Hull City, the draw, or Leeds United adds the selection to the slip. The price shows beside each option."
+      },
+      {
+        "head": "Handicap",
+        "desc": "The handicap market gives one club a goal advantage or deficit. Tapping a line such as minus 1.5 on Manchester City adds the selection. The result depends on the margin after the handicap."
+      },
+      {
+        "head": "Over/Under",
+        "desc": "The over/under market picks total goals above or below a line. Tapping Over 2.5 or Under 2.5 adds the selection. Matches with three or more goals settle the Over side."
+      },
+      {
+        "head": "Combination Bets",
+        "desc": "A slip with several selections multiplies the odds into one price. Every selection needs to win. The Bet Boost page uses the same rule."
+      }
+    ],
+    "h4Sports": "Can Users Place Sports Bets Through Ufa Mobile?",
+    "h4SportsAns": "Yes, users can place sports bets through Ufa Mobile by using the app or a mobile browser. The sports menu lists football, basketball, tennis, baseball, American football, boxing, MMA, ice hockey, and other sports. Members open a sport, choose a league, and select a market from the match page. The bet slip shows the stake box and the potential return before confirmation. Sports bets from the phone appear in the same betting history as bets from the computer. Support for the sports menu stays the same in the app and in the browser.",
+    "h4Football": "Can Users Bet on Football Through Ufa Mobile?",
+    "h4FootballAns": "Yes, users can bet on football through Ufa Mobile because football is the main category of the platform. Members open the football menu, pick a league such as the Premier League, and tap a fixture. The match page lists the markets, from match result to over/under and handicap. The site lists more than 1,500 football matches each week, so the mobile list stays full. Live matches show the running score and update the odds as the game moves. Members place the bet from the slip and follow the result from the same screen."
+  },
+  "s12": {
+    "h2": "How can Users Manage Their Ufa Accounts?",
+    "intro": "Users manage their Ufa accounts through the account menu, which holds account activity, betting history, transaction records, security settings, and responsible gambling information. Each tool keeps spending visible and the account protected. The menu works the same in the app and in the browser, so the records match on every device. The sections below cover how to check betting records, how Ufa protects transactions, which responsible gambling resources exist, and how to reach customer support. Users can manage their Ufa accounts by following the six steps below.",
+    "manageSteps": [
+      {
+        "num": "01",
+        "head": "Sign In to the Account Menu",
+        "desc": "Enter the username and password, then open the account menu from the top of the page. The menu lists the balance, the profile, the records, and the settings."
+      },
+      {
+        "num": "02",
+        "head": "Review the Account Activity",
+        "desc": "Open the activity page to see recent logins, deposits, withdrawals, and bonus credits. Each entry carries a date and a status, so unfamiliar activity stands out at once."
+      },
+      {
+        "num": "03",
+        "head": "Check the Betting History",
+        "desc": "Open the betting records page to see each bet with its date, market, stake, and status. Filter the list by date or by sport to find a specific bet."
+      },
+      {
+        "num": "04",
+        "head": "Secure the Transactions",
+        "desc": "Link only a bank account or a True Money Wallet that carries the registered name. Keep the password and the one-time password private, and sign out on shared devices."
+      },
+      {
+        "num": "05",
+        "head": "Set Responsible Gambling Limits",
+        "desc": "Fix a personal budget for each week or month before the first bet. Take regular breaks, and stop betting when warning signs such as chasing losses appear."
+      },
+      {
+        "num": "06",
+        "head": "Contact Customer Support",
+        "desc": "Message the Line account, call the support phone number, or send an email when a bet, a deposit, or a withdrawal needs review. Include the username and the bet number for faster handling."
+      }
+    ],
+    "h3History": "How can Users Check Their Betting History?",
+    "historyIntro": "Users check their betting history on Ufa by signing in, opening the account menu, and selecting the betting records page. The page lists each bet with the transaction date, the market, the stake, the status, and the settlement result. A pending status marks a bet that waits for the match to finish, whereas a settled status shows the final return. The transaction list sits beside the betting records and shows deposits and withdrawals with dates and amounts. Filters narrow the list by date or by sport, and the records match in the app and in the browser. A bet that stays pending after the match finishes goes to customer support with the bet number. The betting history records on Ufa are shown in the table below.",
+    "historyHeaders": [
+      "Record Section",
+      "How to Access",
+      "Information Shown",
+      "Status or Settlement Detail"
+    ],
+    "historyRows": [
+      [
+        "Betting Records",
+        "Account menu, then the betting records page",
+        "Bet number, date, market, selection, odds, and stake",
+        "Pending, won, lost, or settled"
+      ],
+      [
+        "Pending Bets",
+        "Betting records page, with the pending filter",
+        "Open bets that wait for the match result",
+        "The return shows as the potential payout until settlement"
+      ],
+      [
+        "Settled Bets",
+        "Betting records page, with the settled filter",
+        "Finished bets with the final result",
+        "The final return posts to the balance after settlement"
+      ],
+      [
+        "Transaction List",
+        "Account menu, then the transactions page",
+        "Deposits and withdrawals with dates and amounts",
+        "Completed, pending, or rejected"
+      ],
+      [
+        "Date and Sport Filters",
+        "Filter bar at the top of each list",
+        "Records for a chosen date range or sport",
+        "The list updates at once after a filter is applied"
+      ]
+    ],
+    "h3Protect": "How does Ufa Protect User Transactions?",
+    "protectIntro": "Ufa protects user transactions with a one-time password at registration, a verified bank account or True Money Wallet, and a link between each account and its owner. The platform sends the one-time password to the registered phone number, so the owner completes the account. Withdrawals return to the linked account, which keeps funds from moving to a stranger. The site mentions security and fairness certifications, though the page gives no way to confirm them, so the measures below stay with the confirmed features. Members add their own protection through careful account habits. To protect Ufa transactions, follow the 6 steps below.",
+    "security": [
+      {
+        "num": "01",
+        "head": "Verify the Phone Number",
+        "desc": "Enter the one-time password sent to the registered phone number during registration. The code confirms that the number belongs to the member."
+      },
+      {
+        "num": "02",
+        "head": "Link a Matching Account",
+        "desc": "Add a bank account or a True Money Wallet that carries the registered name. The match ties deposits and withdrawals to the account owner."
+      },
+      {
+        "num": "03",
+        "head": "Confirm Each Withdrawal",
+        "desc": "Send withdrawals only to the verified linked account. Approve each request with the account password or a one-time password."
+      },
+      {
+        "num": "04",
+        "head": "Create a Strong Password",
+        "desc": "Combine letters, numbers, and symbols in a password used for no other service. A strong password blocks guessing and reuse attacks."
+      },
+      {
+        "num": "05",
+        "head": "Keep Credentials Private",
+        "desc": "Share the password and the one-time password with no one, including people who claim to represent the platform. The platform never asks for them through chat."
+      },
+      {
+        "num": "06",
+        "head": "Sign Out on Shared Devices",
+        "desc": "Close the session after each visit on a shared computer or phone. Report suspicious messages or unknown account activity to verified customer support at once."
+      }
+    ],
+    "h3Responsible": "What Responsible Gambling Resources Are Available?",
+    "respIntro": "The responsible gambling resources on Ufa include the 18-plus age limit, spending limits, breaks, warning signs, and support from outside organizations. The site mentions tools for managing betting and help for members in difficulty, though the page does not name specific tools or helplines. The responsible gambling resources available are listed below.",
+    "responsible": [
+      {
+        "head": "Age Limit",
+        "desc": "Only adults aged 18 or older use the platform. The notice appears on the homepage. Applicants under 18 do not register."
+      },
+      {
+        "head": "Spending Limits",
+        "desc": "A personal budget fixes the amount a member spends in a week or a month. Members stop when the budget runs out. Setting the limit before the first bet keeps decisions clear."
+      },
+      {
+        "head": "Breaks",
+        "desc": "Regular breaks from betting keep play in balance. A break after a long loss or a long win prevents rushed decisions. Members step away for a day or longer when needed."
+      },
+      {
+        "head": "Warning Signs",
+        "desc": "Warning signs include chasing losses, betting money meant for bills, and hiding bets from family. Spending more time than planned is another sign. Members who notice such signs stop betting."
+      },
+      {
+        "head": "Support Resources",
+        "desc": "Members who struggle contact a local gambling helpline or a trusted person. Customer support answers questions about account tools. Professional counselling offers lasting help."
+      }
+    ],
+    "h3Support": "How can Users Contact Ufa Customer Support?",
+    "supIntro": "Users contact Ufa customer support through the Line account, the support phone number, and the email address listed on the site. Each channel handles a different kind of enquiry, from quick account questions to formal complaints. The site describes support as available 24 hours a day in some sections, whereas the head office lists Monday to Friday from 9:00 to 18:00. Support handles registration problems, deposit and withdrawal questions, bet disputes, bonus questions, and app installation help. Users can contact Ufa customer support by following the six steps below.",
+    "support": [
+      {
+        "num": "01",
+        "head": "Prepare the Account Details",
+        "desc": "Note the username, the bet number, or the transaction reference before the message. The details speed up the review of each enquiry."
+      },
+      {
+        "num": "02",
+        "head": "Message the Line Account",
+        "desc": "Send the enquiry to the Line account @UFABETSH. The channel suits quick questions about accounts, deposits, and bets."
+      },
+      {
+        "num": "03",
+        "head": "Call the Support Phone Number",
+        "desc": "Dial +66927363782 for urgent account problems. Voice support suits issues that need a direct answer."
+      },
+      {
+        "num": "04",
+        "head": "Send an Email",
+        "desc": "Write to official support email listed on the site for longer enquiries, document requests, and formal complaints. Replies arrive in writing for later reference."
+      },
+      {
+        "num": "05",
+        "head": "Visit the Head Office Address",
+        "desc": "Use 11 Ban Na Suan, Aranyaprathet District, Sa Kaeo Province 27120 for formal correspondence. The head office lists weekday hours from 9:00 to 18:00."
+      },
+      {
+        "num": "06",
+        "head": "Describe the Enquiry Type",
+        "desc": "State whether the enquiry covers registration, deposits, withdrawals, bet disputes, bonuses, or app installation. VIP members use a dedicated support line for faster handling."
+      }
+    ]
+  }
+}

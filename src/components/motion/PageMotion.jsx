@@ -1,0 +1,235 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+
+export default function PageMotion({ children }) {
+  const scope = useRef(null);
+
+  useEffect(() => {
+    let disposed = false;
+    let media;
+
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (disposed || !scope.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        media = gsap.matchMedia();
+
+        media.add(
+          '(prefers-reduced-motion: no-preference)',
+          () => {
+            const root = scope.current;
+
+            // 1. HERO: Coordinated backdrop sweep + staggered editorial copy + right bento entrance
+            const heroBg = root.querySelector('[data-hero-bg]');
+            const heroCopy = root.querySelectorAll('[data-hero-copy] > *');
+            const heroBento = root.querySelectorAll('[data-hero-bento] > *');
+            const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+            if (heroBg) {
+              heroTl.fromTo(
+                heroBg,
+                { scale: 1.07, opacity: 0.25 },
+                { scale: 1, opacity: 1, duration: 1.15, clearProps: 'transform' },
+                0
+              );
+            }
+            if (heroCopy.length) {
+              heroTl.fromTo(
+                heroCopy,
+                { y: 24, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.68,
+                  stagger: 0.08,
+                  clearProps: 'transform,opacity',
+                },
+                0.08
+              );
+            }
+            if (heroBento.length) {
+              heroTl.fromTo(
+                heroBento,
+                { y: 28, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.72,
+                  stagger: 0.1,
+                  clearProps: 'transform,opacity',
+                },
+                0.16
+              );
+            }
+
+            // 2. CREATIVE NUMBER COUNT-UP (preserves real static HTML pre-JS for SEO)
+            root.querySelectorAll('[data-count-to]').forEach((el) => {
+              const target = parseFloat(el.getAttribute('data-count-to') || '0');
+              const prefix = el.getAttribute('data-count-prefix') || '';
+              const suffix = el.getAttribute('data-count-suffix') || '';
+              const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+              const useComma = el.getAttribute('data-count-comma') === 'true';
+              const obj = { val: 0 };
+
+              gsap.to(obj, {
+                val: target,
+                duration: 1.1,
+                ease: 'power2.out',
+                scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+                onUpdate: () => {
+                  const numStr =
+                    decimals > 0
+                      ? obj.val.toFixed(decimals)
+                      : Math.round(obj.val).toString();
+                  const formatted = useComma
+                    ? Number(numStr).toLocaleString('en-US', {
+                        minimumFractionDigits: decimals,
+                        maximumFractionDigits: decimals,
+                      })
+                    : numStr;
+                  el.textContent = `${prefix}${formatted}${suffix}`;
+                },
+              });
+            });
+
+            // 3. STAGGERED CARD / STEP / GRID REVEALS (IN & OUT scroll motion)
+            root.querySelectorAll('[data-reveal-grid]').forEach((grid) => {
+              const items = grid.children;
+              if (!items?.length) return;
+              gsap.fromTo(
+                items,
+                { y: 26, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.62,
+                  stagger: 0.075,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                  scrollTrigger: {
+                    trigger: grid,
+                    start: 'top 86%',
+                    toggleActions: 'play none none reverse',
+                  },
+                }
+              );
+            });
+
+            // 4. MASKED HEADING REVEALS
+            root.querySelectorAll('[data-mask-heading]').forEach((h) => {
+              gsap.fromTo(
+                h,
+                { clipPath: 'inset(0 0 100% 0)', y: 14 },
+                {
+                  clipPath: 'inset(0 0 0% 0)',
+                  y: 0,
+                  duration: 0.68,
+                  ease: 'power3.out',
+                  clearProps: 'clipPath,transform',
+                  scrollTrigger: {
+                    trigger: h,
+                    start: 'top 88%',
+                    toggleActions: 'play none none reverse',
+                  },
+                }
+              );
+            });
+
+            // 5. SVG TREND ARROW DRAW-IN (curved ↗ boost sparkline)
+            root.querySelectorAll('[data-draw-line]').forEach((path) => {
+              try {
+                const len = path.getTotalLength();
+                gsap.fromTo(
+                  path,
+                  { strokeDasharray: len, strokeDashoffset: len },
+                  {
+                    strokeDashoffset: 0,
+                    duration: 0.95,
+                    ease: 'power2.out',
+                    clearProps: 'strokeDasharray,strokeDashoffset',
+                    scrollTrigger: {
+                      trigger: path,
+                      start: 'top 88%',
+                      toggleActions: 'play none none reverse',
+                    },
+                  }
+                );
+              } catch {}
+            });
+
+            // 6. PROPORTIONAL HORIZONTAL BAR WAVE (League Club Counts & Bet Boost Bars)
+            root.querySelectorAll('[data-bar-fill]').forEach((bar) => {
+              gsap.fromTo(
+                bar,
+                { scaleX: 0, transformOrigin: 'left center' },
+                {
+                  scaleX: 1,
+                  duration: 0.8,
+                  ease: 'power3.out',
+                  clearProps: 'transform',
+                  scrollTrigger: {
+                    trigger: bar,
+                    start: 'top 90%',
+                    toggleActions: 'play none none reverse',
+                  },
+                }
+              );
+            });
+
+            // 7. HORIZONTAL SLIDE-IN PANELS (VIP Foil Pass, Phone Hardware, Tables)
+            root.querySelectorAll('[data-slide-x]').forEach((panel) => {
+              const dir = panel.getAttribute('data-slide-x') === 'left' ? -28 : 28;
+              gsap.fromTo(
+                panel,
+                { x: dir, opacity: 0 },
+                {
+                  x: 0,
+                  opacity: 1,
+                  duration: 0.72,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                  scrollTrigger: {
+                    trigger: panel,
+                    start: 'top 86%',
+                    toggleActions: 'play none none reverse',
+                  },
+                }
+              );
+            });
+
+            // 8. FULL-BLEED SECTION BACKDROP PARALLAX
+            root.querySelectorAll('[data-parallax-bg]').forEach((bg) => {
+              gsap.fromTo(
+                bg,
+                { yPercent: -6 },
+                {
+                  yPercent: 6,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: bg.parentElement,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true,
+                  },
+                }
+              );
+            });
+          },
+          scope
+        );
+      }
+    );
+
+    return () => {
+      disposed = true;
+      media?.revert();
+    };
+  }, []);
+
+  return (
+    <div ref={scope} className="motion-page">
+      {children}
+    </div>
+  );
+}
