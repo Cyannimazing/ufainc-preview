@@ -20,7 +20,7 @@ import {
   DataTable,
 } from './Primitives';
 import InteractiveNavAndChrome from './InteractiveNavAndChrome';
-import { SpotlightCard } from './InteractiveCharts';
+import { SpotlightCard, Tilt3D } from './InteractiveCharts';
 
 const NAV_ANCHORS = [
   { label: 'Overview', href: '#what-is-ufa' },
@@ -438,7 +438,8 @@ export default function HeroAndOverview({ data }) {
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             <div data-slide-x="left" className="lg:col-span-4 flex">
-              <div className="w-full foil-shimmer rounded-2xl p-6 sm:p-7 border border-gold/45 bg-gradient-to-br from-[#291C4A]/95 via-[#1B1134]/95 to-[#0E091A]/95 shadow-2xl shadow-black/50 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <Tilt3D maxDeg={5} className="w-full flex">
+                <div className="w-full h-full foil-shimmer rounded-2xl p-6 sm:p-7 border border-gold/45 bg-gradient-to-br from-[#291C4A]/95 via-[#1B1134]/95 to-[#0E091A]/95 shadow-2xl shadow-black/50 flex flex-col justify-between hover:border-gold/75 transition-colors duration-300">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <img
@@ -472,6 +473,7 @@ export default function HeroAndOverview({ data }) {
                   ))}
                 </div>
               </div>
+              </Tilt3D>
             </div>
 
             <div

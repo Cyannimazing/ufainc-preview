@@ -151,3 +151,41 @@ export function SpotlightCard({ children, className = '', gold = false }) {
     </div>
   );
 }
+
+/**
+ * Tactile 3D Perspective Cursor-Tilt Wrapper for signature hardware & metallic cards.
+ */
+export function Tilt3D({ children, className = '', maxDeg = 6 }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
+
+  const onMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: -py * maxDeg * 2,
+      ry: px * maxDeg * 2,
+      active: true,
+    });
+  };
+
+  return (
+    <div
+      onMouseMove={onMove}
+      onMouseLeave={() => setTilt({ rx: 0, ry: 0, active: false })}
+      className={className}
+      style={{ perspective: '1000px' }}
+    >
+      <div
+        className="w-full h-full transition-transform duration-300 ease-out will-change-transform"
+        style={{
+          transform: tilt.active
+            ? `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(-4px)`
+            : 'rotateX(0deg) rotateY(0deg) translateY(0px)',
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

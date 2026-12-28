@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Wallet,
+  Building2,
   ShieldCheck,
   Zap,
   Newspaper,
@@ -107,57 +108,82 @@ export default function PaymentsBoostNewsEvents({ data }) {
             {s5.intro}
           </p>
 
-          {/* 100% Content-Driven Fintech Money-Flow Schematic */}
+          {/* EXACT 1-TO-1 APPROVED FIGMA FINTECH MONEY-FLOW PIPELINE */}
           <div
             data-slide-x
-            className="mt-8 rounded-2xl border border-hairline bg-plum/85 p-5 sm:p-7"
+            className="mt-8 rounded-2xl border border-hairlineHi bg-amethyst/45 p-6 sm:p-7"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">
-              <div className="lg:col-span-3 rounded-xl bg-amethyst/80 border border-hairlineHi p-4">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
+            <div className="grid grid-cols-1 lg:grid-cols-11 gap-5 items-center">
+              {/* 01 Linked Member Rails */}
+              <div className="lg:col-span-3 rounded-2xl bg-obsidian/90 border border-gold/30 p-5">
+                <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
                   01 · LINKED MEMBER RAILS
                 </div>
-                <div className="mt-1.5 text-[16px] font-bold text-ink">
-                  Bank Account Transfer &amp; True Money Wallet
+                <div className="mt-3.5 space-y-2.5">
+                  <div className="rounded-xl bg-amethyst/80 border border-hairlineHi px-3.5 py-2.5 flex items-center gap-2.5 text-[13.5px] font-semibold text-ink hover:border-gold/55 transition-colors">
+                    <Building2 className="w-4 h-4 text-gold shrink-0" />
+                    <span>Bank Account Transfer</span>
+                  </div>
+                  <div className="rounded-xl bg-amethyst/80 border border-hairlineHi px-3.5 py-2.5 flex items-center gap-2.5 text-[13.5px] font-semibold text-ink hover:border-gold/55 transition-colors">
+                    <Wallet className="w-4 h-4 text-gold shrink-0" />
+                    <span>True Money Wallet</span>
+                  </div>
                 </div>
-                <div className="mt-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold/15 text-goldLight border border-gold/40">
+              </div>
+
+              {/* Arrow 1: 0 BAHT FEE -> 1-5 MIN */}
+              <div className="lg:col-span-1 flex flex-col items-center justify-center gap-2 text-center">
+                <span className="px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider bg-obsidian border border-gold/45 text-gold whitespace-nowrap">
                   0 BAHT FEE
+                </span>
+                <div className="flex items-center w-full justify-center text-gold">
+                  <span className="hidden lg:block flex-1 border-t border-dashed border-gold/70" />
+                  <ArrowRight className="w-4 h-4 rotate-90 lg:rotate-0 shrink-0" />
                 </div>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-dim">
+                  1-5 MIN
+                </span>
               </div>
 
-              <div className="lg:col-span-1 flex flex-col items-center justify-center text-gold gap-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider">1-5 MIN</span>
-                <ArrowRight className="w-5 h-5 rotate-90 lg:rotate-0" />
-              </div>
-
-              <div className="lg:col-span-3 rounded-xl bg-gradient-to-br from-[#291C4A] to-[#160F29] border border-gold/45 p-4 text-center">
+              {/* 02 UFA Shared Hub */}
+              <div className="lg:col-span-3 foil-shimmer rounded-2xl bg-gradient-to-br from-[#2C1E52] via-[#1F1538] to-[#130C24] border border-gold/50 p-6 text-center shadow-xl shadow-black/40">
                 <img
                   src="/images/ufa-logo.png"
                   alt="Ufa verified hub"
                   className="h-7 w-auto mx-auto object-contain"
                 />
-                <div className="mt-2 text-[17px] font-extrabold text-goldLight">
+                <div className="mt-2.5 text-[24px] font-extrabold text-goldLight leading-tight">
                   100 baht min
                 </div>
-                <div className="mt-1 text-[12px] text-muted">
+                <div className="mt-1.5 text-[12px] text-muted">
                   Shared Sportsbook, Live Football &amp; Casino Balance
                 </div>
               </div>
 
-              <div className="lg:col-span-1 flex flex-col items-center justify-center text-coral gap-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider">OTP CHECK</span>
-                <ArrowRight className="w-5 h-5 rotate-90 lg:rotate-0" />
+              {/* Arrow 2: NAME MATCH -> OTP CHECK */}
+              <div className="lg:col-span-1 flex flex-col items-center justify-center gap-2 text-center">
+                <span className="px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wider bg-obsidian border border-coral/45 text-coral whitespace-nowrap">
+                  NAME MATCH
+                </span>
+                <div className="flex items-center w-full justify-center text-coral">
+                  <span className="hidden lg:block flex-1 border-t border-dashed border-coral/70" />
+                  <ArrowRight className="w-4 h-4 rotate-90 lg:rotate-0 shrink-0" />
+                </div>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-dim">
+                  OTP CHECK
+                </span>
               </div>
 
-              <div className="lg:col-span-3 rounded-xl bg-amethyst/80 border border-gold/35 p-4">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-coral">
+              {/* 03 Verified Payout */}
+              <div className="lg:col-span-3 rounded-2xl bg-obsidian/90 border border-gold/30 p-5">
+                <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
                   03 · VERIFIED PAYOUT
                 </div>
-                <div className="mt-1.5 text-[17px] font-extrabold text-ink">
-                  100 to 200,000 baht
+                <div className="mt-2.5 text-[24px] font-extrabold text-ink leading-tight">
+                  100 - 200,000฿
                 </div>
-                <div className="mt-1 text-[12px] text-muted">
-                  Returned to linked bank account or True Money Wallet in 1 to 5 minutes.
+                <div className="mt-2 text-[12.5px] leading-relaxed text-muted">
+                  Returned directly to linked bank account or True Money Wallet in 1-5 minutes.
                 </div>
               </div>
             </div>

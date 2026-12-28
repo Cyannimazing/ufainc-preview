@@ -21,6 +21,7 @@ import {
   FileText,
   Zap,
   Globe,
+  ArrowRight,
 } from 'lucide-react';
 import {
   ReadMoreClamp,
@@ -30,7 +31,7 @@ import {
   PaginatedTable,
   TextWithAnchor,
 } from './Primitives';
-import { InteractiveDonut, CopyPillButton, SpotlightCard } from './InteractiveCharts';
+import { InteractiveDonut, CopyPillButton, SpotlightCard, Tilt3D } from './InteractiveCharts';
 
 const SLOT_TITLES = [
   {
@@ -107,6 +108,7 @@ export default function SportsCasinoMobileAccount({ data }) {
   const [activeLeagueReg, setActiveLeagueReg] = useState(null);
   const [activeSafeguard, setActiveSafeguard] = useState(null);
   const [betTypeSel, setBetTypeSel] = useState([0, 0, 1, 2]);
+  const [activeMobStep, setActiveMobStep] = useState(0);
 
   const allSportsRows = [...s9.sportsRowsP1, ...s9.sportsRowsP2];
   const allLeaguesRows = [...s9.leaguesRowsP1, ...s9.leaguesRowsP2];
@@ -582,19 +584,21 @@ export default function SportsCasinoMobileAccount({ data }) {
 
           {/* EXACT 1-TO-1 APPROVED FIGMA 3-COLUMN MOBILE SHOWCASE: Pure Transparent Titanium iPhone | Evenly Spaced 01-07 Connected Rail | Bet Types w/ Mini Diagrams */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Col 1: Pure Floating Transparent Titanium Smartphone (ZERO stand, ZERO bg, ZERO box border, 100% verbatim doc copy!) */}
+            {/* Col 1: Pure Floating Transparent Titanium Smartphone with 3D Hardware Tilt (ZERO stand, ZERO bg, ZERO box border!) */}
             <div
               data-slide-x="left"
               className="lg:col-span-4 flex items-center justify-center py-2"
             >
-              <img
-                src="/images/mobile-bet-phone.png"
-                alt="Ufa brushed-gold titanium smartphone displaying Hull City vs Leeds United and Bet Boost 7.56 slip"
-                className="w-full max-w-[330px] sm:max-w-[360px] lg:max-w-[380px] h-auto object-contain drop-shadow-[0_28px_48px_rgba(4,2,12,0.72)] transition-transform duration-700 ease-out hover:-translate-y-1.5"
-              />
+              <Tilt3D maxDeg={6} className="w-full max-w-[330px] sm:max-w-[360px] lg:max-w-[380px]">
+                <img
+                  src="/images/mobile-bet-phone.png"
+                  alt="Ufa brushed-gold titanium smartphone displaying Hull City vs Leeds United and Bet Boost 7.56 slip"
+                  className="w-full h-auto object-contain drop-shadow-[0_28px_48px_rgba(4,2,12,0.72)]"
+                />
+              </Tilt3D>
             </div>
 
-            {/* Col 2: Evenly Distributed 7-Step Connected Milestone Rail (ZERO blank gap!) */}
+            {/* Col 2: Interactive Evenly Distributed 7-Step Connected Milestone Rail */}
             <div className="lg:col-span-4 flex flex-col">
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-coral mb-5">
                 7-STEP MOBILE BETTING WORKFLOW
@@ -602,17 +606,22 @@ export default function SportsCasinoMobileAccount({ data }) {
               <div data-reveal-grid className="flex-1 flex flex-col justify-between">
                 {s11.steps.map((step, i) => {
                   const isLast = i === s11.steps.length - 1;
+                  const isActive = activeMobStep === i;
                   return (
                     <div
                       key={step.num}
-                      className={`relative flex items-stretch gap-4 ${isLast ? '' : 'flex-1'}`}
+                      onMouseEnter={() => setActiveMobStep(i)}
+                      onClick={() => setActiveMobStep(i)}
+                      className={`relative flex items-stretch gap-4 cursor-pointer group ${
+                        isLast ? '' : 'flex-1'
+                      }`}
                     >
                       <div className="flex flex-col items-center shrink-0">
                         <span
-                          className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
-                            i === 0
-                              ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/25'
-                              : 'bg-amethystHi border border-hairlineHi text-goldLight'
+                          className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 transition-all duration-300 ${
+                            isActive
+                              ? 'bg-gold-metallic text-obsidian scale-110 shadow-[0_0_14px_rgba(229,186,90,0.5)]'
+                              : 'bg-amethystHi border border-hairlineHi text-goldLight group-hover:border-gold/65'
                           }`}
                         >
                           {step.num}
@@ -620,16 +629,20 @@ export default function SportsCasinoMobileAccount({ data }) {
                         {!isLast ? (
                           <span
                             aria-hidden="true"
-                            className={`w-[2px] flex-1 min-h-[28px] ${
-                              i === 0
-                                ? 'bg-gradient-to-b from-coral to-hairlineHi'
+                            className={`w-[2px] flex-1 min-h-[28px] transition-colors duration-300 ${
+                              isActive
+                                ? 'bg-gradient-to-b from-coral to-gold/60'
                                 : 'bg-hairlineHi'
                             }`}
                           />
                         ) : null}
                       </div>
                       <div className={isLast ? 'pb-0' : 'pb-6'}>
-                        <h3 className="text-[14.5px] font-bold text-ink leading-snug">
+                        <h3
+                          className={`text-[14.5px] font-bold leading-snug transition-colors duration-200 ${
+                            isActive ? 'text-goldLight' : 'text-ink'
+                          }`}
+                        >
                           {step.head}
                         </h3>
                         <p className="mt-1 text-[13px] leading-[1.58] text-muted prose-justified">
@@ -934,53 +947,91 @@ export default function SportsCasinoMobileAccount({ data }) {
           </h3>
           <ReadMoreClamp text={s12.protectIntro} className="mt-3" />
 
+          {/* EXACT 1-TO-1 APPROVED FIGMA: 3-LAYER CONNECTED SECURITY FLOW CONTAINER */}
           <div
-            data-reveal-grid
-            className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4"
+            data-slide-x
+            className="mt-7 rounded-2xl border border-gold/30 bg-obsidian/80 p-5 sm:p-6"
           >
-            {[
-              {
-                layer: 'LAYER 01 · REGISTRATION',
-                title: 'SMS OTP Phone Verification',
-                desc: 'Confirms the registered mobile number belongs directly to the account owner.',
-              },
-              {
-                layer: 'LAYER 02 · ACCOUNT LINK',
-                title: 'Matching Bank or Wallet Name',
-                desc: 'Links payouts exclusively to the Bank Account or True Money Wallet under your name.',
-              },
-              {
-                layer: 'LAYER 03 · WITHDRAWAL',
-                title: 'Confirmed Payout & Session Lock',
-                desc: 'Verifies each payout request and protects credentials across shared devices.',
-              },
-            ].map((l) => (
-              <div key={l.layer} className="surface-card rounded-2xl p-5 hover:-translate-y-0.5">
-                <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
-                  <span>{l.layer}</span>
-                  <Lock className="w-3.5 h-3.5" />
-                </div>
-                <div className="mt-2.5 text-[16.5px] font-bold text-ink">{l.title}</div>
-                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-muted">{l.desc}</p>
-              </div>
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+              {[
+                {
+                  layer: 'LAYER 01 · REGISTRATION',
+                  title: 'SMS OTP Phone Verification',
+                  desc: 'Confirms registered mobile number belongs directly to the account owner.',
+                  coral: false,
+                },
+                {
+                  layer: 'LAYER 02 · ACCOUNT LINK',
+                  title: 'Matching Bank or Wallet Name',
+                  desc: 'Links payouts exclusively to the Bank Account or True Money Wallet under your name.',
+                  coral: false,
+                },
+                {
+                  layer: 'LAYER 03 · WITHDRAWAL',
+                  title: 'Confirmed Payout & Session Lock',
+                  desc: 'Verifies each payout request and protects credentials across shared devices.',
+                  coral: true,
+                },
+              ].map((l, idx) => (
+                <React.Fragment key={l.layer}>
+                  <div
+                    className={`md:col-span-3 rounded-xl bg-aubergine/90 border p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+                      l.coral
+                        ? 'border-coral/40 hover:border-coral/70'
+                        : 'border-gold/35 hover:border-gold/65'
+                    }`}
+                  >
+                    <div
+                      className={`flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] ${
+                        l.coral ? 'text-coral' : 'text-gold'
+                      }`}
+                    >
+                      <span>{l.layer}</span>
+                      <Lock className="w-3.5 h-3.5 shrink-0" />
+                    </div>
+                    <div className="mt-2.5 text-[15.5px] font-bold text-ink">{l.title}</div>
+                    <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">{l.desc}</p>
+                  </div>
+                  {idx < 2 ? (
+                    <div className="md:col-span-1 flex items-center justify-center text-gold/75">
+                      <span className="hidden md:block flex-1 border-t border-dashed border-gold/55" />
+                      <ArrowRight className="w-4 h-4 rotate-90 md:rotate-0 shrink-0" />
+                    </div>
+                  ) : null}
+                </React.Fragment>
+              ))}
+            </div>
           </div>
 
           <div
             data-reveal-grid
             className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7"
           >
-            {s12.security.map((step) => (
-              <div key={step.num} className="pt-4 border-t border-gold/40">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold text-gold">{step.num}</span>
-                  <h4 className="text-[15px] font-bold text-ink">{step.head}</h4>
+            {s12.security.map((step, i) => {
+              const isRow2 = i >= 3;
+              return (
+                <div
+                  key={step.num}
+                  className={`pt-4 border-t ${isRow2 ? 'border-coral/45' : 'border-gold/45'}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amethystHi border ${
+                        isRow2
+                          ? 'border-coral/45 text-coral'
+                          : 'border-gold/45 text-gold'
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                    <h4 className="text-[15px] font-bold text-ink">{step.head}</h4>
+                  </div>
+                  <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
+                    {step.desc}
+                  </p>
                 </div>
-                <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

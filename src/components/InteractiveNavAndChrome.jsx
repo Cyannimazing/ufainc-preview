@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Globe, Menu, X, Check, ArrowUp } from 'lucide-react';
 
 export const NAV_ANCHORS = [
@@ -35,11 +35,16 @@ const LANGUAGES_LIST = [
 
 export default function InteractiveNavAndChrome({ activeSection, onActiveChange }) {
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('EN');
+  const [hoveredNav, setHoveredNav] = useState(null);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+  const [headerGlow, setHeaderGlow] = useState({ x: 50, active: false });
+
   const langRef = useRef(null);
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
 
   useEffect(() => {
     const sectionIds = [
@@ -60,9 +65,6 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
     const onScroll = () => {
       const y = window.scrollY || 0;
       setScrolled(y > 40);
-      const docH =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      setProgress(docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0);
 
       let current = 'what-is-ufa';
       for (const id of sectionIds) {
@@ -106,60 +108,114 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
       ? 'mobile-betting'
       : 'what-is-ufa');
 
-  const ringR = 16;
-  const ringC = 2 * Math.PI * ringR;
-  const ringOffset = ringC - (progress / 100) * ringC;
+  const targetNavId = hoveredNav || activeNavMatch;
+
+  const syncIndicator = useCallback((id) => {
+    const navEl = navRef.current;
+    const linkEl = linkRefs.current[id];
+    if (!navEl || !linkEl) return;
+    const navRect = navEl.getBoundingClientRect();
+    const linkRect = linkEl.getBoundingClientRect();
+    setIndicator({
+      left: linkRect.left - navRect.left,
+      width: linkRect.width,
+      ready: true,
+    });
+  }, []);
+
+  useEffect(() => {
+    syncIndicator(targetNavId);
+    const onResize = () => syncIndicator(targetNavId);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [targetNavId, syncIndicator]);
+
+  const handleHeaderMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setHeaderGlow({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      active: true,
+    });
+  };
 
   return (
     <>
-      {/* EXACT 1-TO-1 APPROVED FIGMA FULL-WIDTH STICKY OBSIDIAN NAVBAR (73px) */}
+      {/* EXACT 1-TO-1 APPROVED FIGMA FULL-WIDTH STICKY OBSIDIAN NAVBAR (73px) + FLUID INTERACTIVE EFFECTS (ZERO LITERAL SCROLL PROGRESS BAR!) */}
       <header
-        className={`sticky top-0 z-50 w-full bg-obsidian/95 backdrop-blur-xl border-b transition-shadow duration-300 ${
+        onMouseMove={handleHeaderMove}
+        onMouseLeave={() => setHeaderGlow((g) => ({ ...g, active: false }))}
+        className={`sticky top-0 z-50 w-full bg-obsidian/92 backdrop-blur-xl border-b transition-all duration-300 ${
           scrolled
-            ? 'border-gold/25 shadow-[0_14px_38px_-14px_rgba(4,2,12,0.85)]'
+            ? 'border-gold/25 shadow-[0_14px_38px_-14px_rgba(4,2,12,0.88)]'
             : 'border-hairline'
         }`}
       >
-        <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-10 h-[73px] flex items-center justify-between gap-4">
-          {/* Direct Transparent Official Gold UFA Logo (Zero Box Wrapper) */}
+        {/* Subtle cursor-following gold ambient specular glow across navbar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: headerGlow.active ? 1 : 0,
+            background: `radial-gradient(420px circle at ${headerGlow.x}% 50%, rgba(229,186,90,0.09), transparent 70%)`,
+          }}
+        />
+
+        <div className="relative max-w-editorial mx-auto px-5 sm:px-8 lg:px-10 h-[73px] flex items-center justify-between gap-4">
+          {/* Direct Transparent Official Gold UFA Logo */}
           <a href="#top" className="flex items-center shrink-0 focus:outline-none group">
             <img
               src="/images/ufa-logo.png"
               alt="Ufa official gold logo"
-              className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-9 w-auto object-contain transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(229,186,90,0.45)]"
             />
           </a>
 
-          {/* Clean 9-Link Centered Nav Rail with Animated Gold Active Underline */}
+          {/* Clean 9-Link Centered Nav Rail with Fluid Sliding Gold Glow Indicator */}
           <nav
+            ref={navRef}
+            onMouseLeave={() => setHoveredNav(null)}
             aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-6 shrink-0"
+            className="hidden xl:flex relative items-center gap-6 shrink-0"
           >
+            {/* Gliding active/hover metallic gold underline + subtle top aura */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-0.5 h-[2px] rounded-full bg-gold-metallic shadow-[0_0_10px_rgba(229,186,90,0.75)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                left: `${indicator.left}px`,
+                width: `${indicator.width}px`,
+                opacity: indicator.ready ? 1 : 0,
+              }}
+            />
             {NAV_ANCHORS.map((item) => {
               const isActive = activeNavMatch === item.id;
+              const isHovered = hoveredNav === item.id;
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`relative py-2 text-[13.5px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
-                    isActive ? 'text-gold font-semibold' : 'text-muted hover:text-goldLight'
+                  ref={(el) => {
+                    linkRefs.current[item.id] = el;
+                  }}
+                  onMouseEnter={() => setHoveredNav(item.id)}
+                  onClick={() => onActiveChange && onActiveChange(item.id)}
+                  className={`relative py-2 text-[13.5px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'text-gold font-semibold'
+                      : isHovered
+                      ? 'text-goldLight -translate-y-[1px]'
+                      : 'text-muted hover:text-goldLight'
                   }`}
                 >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gold-metallic transition-all duration-300 origin-center ${
-                      isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
-                    }`}
-                  />
+                  {item.label}
                 </a>
               );
             })}
           </nav>
 
-          {/* Exact Approved Figma Right Controls (100% single-line, zero wrapping) */}
+          {/* Exact Approved Figma Right Controls with Tactile Hover & Foil Shimmer */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider text-coral bg-coral/10 border border-coral/35 whitespace-nowrap shrink-0">
+            <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider text-coral bg-coral/10 border border-coral/35 whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-105">
               18+
             </span>
 
@@ -168,11 +224,11 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
               <button
                 type="button"
                 onClick={() => setLangMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-ink bg-amethyst border border-hairline hover:border-gold/55 transition-all duration-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-ink bg-amethyst border border-hairline hover:border-gold/60 hover:bg-amethystHi hover:-translate-y-[1px] active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 group"
                 aria-expanded={langMenuOpen}
                 aria-label="Select interface language"
               >
-                <Globe className="w-3.5 h-3.5 text-gold shrink-0" />
+                <Globe className="w-3.5 h-3.5 text-gold shrink-0 transition-transform duration-300 group-hover:rotate-12" />
                 <span>{selectedLang} · 14</span>
               </button>
 
@@ -197,10 +253,10 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
                         setSelectedLang(code);
                         setLangMenuOpen(false);
                       }}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12.5px] transition-colors ${
+                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[12.5px] transition-all duration-150 ${
                         active
                           ? 'bg-gold/15 text-gold font-semibold'
-                          : 'text-muted hover:bg-amethyst hover:text-ink'
+                          : 'text-muted hover:bg-amethyst hover:text-ink hover:translate-x-0.5'
                       }`}
                     >
                       <span>{lang}</span>
@@ -213,14 +269,14 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
 
             <a
               href="#register"
-              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-semibold text-ink bg-amethyst border border-hairlineHi hover:border-gold/60 transition-all duration-200 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-semibold text-ink bg-amethyst border border-hairlineHi hover:border-gold/65 hover:bg-amethystHi hover:-translate-y-[1px] active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0"
             >
               Log In
             </a>
 
             <a
               href="#register"
-              className="inline-flex items-center px-5 py-2 rounded-full text-[13px] font-bold text-obsidian bg-gold-metallic hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-gold/25 whitespace-nowrap shrink-0"
+              className="foil-shimmer inline-flex items-center px-5 py-2 rounded-full text-[13px] font-bold text-obsidian bg-gold-metallic hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shadow-lg shadow-gold/25 hover:shadow-gold/40 whitespace-nowrap shrink-0"
             >
               Register
             </a>
@@ -228,20 +284,12 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-amethyst border border-hairline text-ink hover:border-gold/60 transition-colors shrink-0"
+              className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-amethyst border border-hairline text-ink hover:border-gold/60 active:scale-95 transition-all shrink-0"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
-        </div>
-
-        {/* Live 2px Reading Progress Hairline along Bottom of Sticky Navbar */}
-        <div className="h-[2px] w-full bg-transparent overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-coral via-gold to-goldLight transition-[width] duration-150 ease-out"
-            style={{ width: `${progress}%` }}
-          />
         </div>
 
         {/* Smooth CSS-Grid Animated Mobile Navigation Drawer */}
@@ -259,7 +307,7 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`px-3.5 py-2.5 rounded-xl border text-[13px] font-semibold transition-colors ${
+                    className={`px-3.5 py-2.5 rounded-xl border text-[13px] font-semibold transition-all duration-200 ${
                       isActive
                         ? 'bg-gold-metallic text-obsidian border-gold'
                         : 'bg-amethyst/70 border-hairline text-muted hover:text-gold hover:border-gold/50'
@@ -274,38 +322,18 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
         </div>
       </header>
 
-      {/* SUBTLE CIRCULAR SCROLL-PROGRESS BACK-TO-TOP BUTTON (SMOOTH IN & OUT) */}
+      {/* CLEAN BACK-TO-TOP BUTTON (SMOOTH IN & OUT, ZERO LITERAL PROGRESS RING!) */}
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Scroll back to top"
-        className={`fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-obsidian/92 backdrop-blur-xl border border-hairlineHi shadow-xl shadow-black/60 flex items-center justify-center text-gold hover:text-goldLight hover:-translate-y-0.5 transition-all duration-300 ease-out ${
+        className={`fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-obsidian/92 backdrop-blur-xl border border-gold/40 shadow-xl shadow-black/65 flex items-center justify-center text-gold hover:bg-gold-metallic hover:text-obsidian hover:border-gold hover:-translate-y-1 active:scale-95 transition-all duration-300 ease-out ${
           scrolled
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-6 pointer-events-none'
         }`}
       >
-        <svg
-          width="40"
-          height="40"
-          viewBox="0 0 40 40"
-          className="absolute inset-0 m-auto -rotate-90"
-          aria-hidden="true"
-        >
-          <circle cx="20" cy="20" r={ringR} fill="none" stroke="#2E214D" strokeWidth="2.2" />
-          <circle
-            cx="20"
-            cy="20"
-            r={ringR}
-            fill="none"
-            stroke="#E5BA5A"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeDasharray={ringC}
-            strokeDashoffset={ringOffset}
-          />
-        </svg>
-        <ArrowUp className="w-4 h-4 relative z-10" />
+        <ArrowUp className="w-4 h-4" />
       </button>
     </>
   );
