@@ -211,7 +211,7 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
               : 'max-w-full bg-obsidian/95 backdrop-blur-md border-b border-hairline'
           }`}
         >
-          <div className="max-w-editorial mx-auto px-4 sm:px-7 lg:px-10 h-[68px] sm:h-[72px] flex items-center justify-between gap-3">
+          <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[72px] flex items-center justify-between gap-2.5">
             {/* Direct Transparent Official Gold UFA Logo */}
             <a href="#top" className="flex items-center shrink-0 focus:outline-none group">
               <img
@@ -224,7 +224,7 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
             {/* Live Scroll-Spy Pill Navigation Rail */}
             <nav
               aria-label="Primary navigation"
-              className="hidden xl:flex items-center gap-1 bg-amethyst/45 border border-hairline/80 rounded-full p-1"
+              className="hidden xl:flex items-center gap-0.5 bg-amethyst/45 border border-hairline/80 rounded-full p-1 shrink-0"
             >
               {NAV_ANCHORS.map((item) => {
                 const isActive = activeNavMatch === item.id;
@@ -232,7 +232,7 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
                   <a
                     key={item.href}
                     href={item.href}
-                    className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-all duration-250 whitespace-nowrap ${
+                    className={`px-2.5 2xl:px-3.5 py-1.5 rounded-full text-[12.5px] 2xl:text-[13px] font-semibold transition-all duration-250 whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/25'
                         : 'text-muted hover:text-goldLight hover:bg-amethystHi/60'
@@ -244,36 +244,35 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
               })}
             </nav>
 
-            {/* Right Creative Command Controls */}
-            <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Right Creative Command Controls (100% single-line, zero wrapping!) */}
+            <div className="flex items-center gap-2 shrink-0">
               {/* Quick-Jump Search Trigger (Ctrl+K) */}
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
                 aria-label="Quick jump to any section"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-medium text-muted bg-amethyst/80 border border-hairline hover:border-gold/55 hover:text-ink transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[12px] font-medium text-muted bg-amethyst/80 border border-hairline hover:border-gold/55 hover:text-ink transition-all duration-200 whitespace-nowrap shrink-0"
               >
-                <Search className="w-3.5 h-3.5 text-gold" />
-                <span className="hidden md:inline">Jump</span>
-                <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded bg-obsidian border border-hairlineHi text-[9.5px] font-bold text-dim">
+                <Search className="w-3.5 h-3.5 text-gold shrink-0" />
+                <kbd className="hidden 2xl:inline-flex items-center px-1.5 py-0.5 rounded bg-obsidian border border-hairlineHi text-[9.5px] font-bold text-dim">
                   ⌘K
                 </kbd>
               </button>
 
-              <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[10.5px] font-bold tracking-wider text-coral bg-coral/10 border border-coral/35">
+              <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[10.5px] font-bold tracking-wider text-coral bg-coral/10 border border-coral/35 whitespace-nowrap shrink-0">
                 18+
               </span>
 
               {/* Custom Animated 14-Language Dropdown Popover */}
-              <div ref={langRef} className="relative">
+              <div ref={langRef} className="relative shrink-0">
                 <button
                   type="button"
                   onClick={() => setLangMenuOpen((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold text-ink bg-amethyst border border-hairline hover:border-gold/55 transition-all duration-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold text-ink bg-amethyst border border-hairline hover:border-gold/55 transition-all duration-200 whitespace-nowrap shrink-0"
                   aria-expanded={langMenuOpen}
                   aria-label="Select interface language"
                 >
-                  <Globe className="w-3.5 h-3.5 text-gold" />
+                  <Globe className="w-3.5 h-3.5 text-gold shrink-0" />
                   <span>{selectedLang} · 14</span>
                 </button>
 
@@ -314,14 +313,14 @@ export default function InteractiveNavAndChrome({ activeSection, onActiveChange 
 
               <a
                 href="#register"
-                className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-ink bg-amethyst border border-hairlineHi hover:border-gold/60 transition-all duration-200"
+                className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold text-ink bg-amethyst border border-hairlineHi hover:border-gold/60 transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 Log In
               </a>
 
               <a
                 href="#register"
-                className="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-[12.5px] sm:text-[13px] font-bold text-obsidian bg-gold-metallic hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-gold/25"
+                className="inline-flex items-center px-4 py-1.5 sm:py-2 rounded-full text-[12.5px] sm:text-[13px] font-bold text-obsidian bg-gold-metallic hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-gold/25 whitespace-nowrap shrink-0"
               >
                 Register
               </a>
