@@ -125,7 +125,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 34s linear infinite;
+  animation: marqueeScroll 54s linear infinite;
 }
 .animate-marquee:hover {
   animation-play-state: paused;

@@ -200,16 +200,20 @@ export default function SportsCasinoMobileAccount({ data }) {
           </div>
         </div>
 
-        {/* Clean Sport Marquee Ribbon (ZERO stars/diamonds!) */}
+        {/* Clean Seamless Infinite Sport Marquee Ribbon (ZERO stars/diamonds, ZERO blank tail!) */}
         <div className="bg-obsidian border-b border-hairline py-3 overflow-hidden">
           <div className="animate-marquee flex items-center text-[11.5px] font-semibold uppercase tracking-[0.16em] text-gold">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center gap-7 pr-7 shrink-0">
-                {sportMarquee.map((sp) => (
-                  <React.Fragment key={sp}>
-                    <span>{sp}</span>
-                    <span className="w-px h-3 bg-gold/35 inline-block" aria-hidden="true" />
-                  </React.Fragment>
+            {[0, 1].map((half) => (
+              <div key={half} className="flex items-center shrink-0">
+                {[0, 1, 2].map((rep) => (
+                  <div key={rep} className="flex items-center gap-7 pr-7 shrink-0">
+                    {sportMarquee.map((sp) => (
+                      <React.Fragment key={`${rep}-${sp}`}>
+                        <span>{sp}</span>
+                        <span className="w-px h-3 bg-gold/35 inline-block" aria-hidden="true" />
+                      </React.Fragment>
+                    ))}
+                  </div>
                 ))}
               </div>
             ))}
