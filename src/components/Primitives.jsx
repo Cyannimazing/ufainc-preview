@@ -38,6 +38,7 @@ export function ReadMoreClamp({
   anchorHref,
   className = '',
   justified = true,
+  compact = false,
   defaultExpanded = false,
 }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -45,7 +46,7 @@ export function ReadMoreClamp({
   const [fullHeight, setFullHeight] = useState(260);
   const [needsClamp, setNeedsClamp] = useState(true);
   const shouldJustify = justified && text && text.length > 105;
-  const COLLAPSED_PX = 82; // ~3 lines at 15.5px * 1.72
+  const COLLAPSED_PX = compact ? 66 : 82; // ~3 lines for compact card copy or standard body copy
 
   useEffect(() => {
     const measure = () => {
@@ -57,12 +58,12 @@ export function ReadMoreClamp({
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
-  }, [text]);
+  }, [text, COLLAPSED_PX]);
 
   const isCollapsed = needsClamp && !expanded;
 
   return (
-    <div className={className}>
+    <div data-reveal-item className={className}>
       <div
         className="relative overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
@@ -77,9 +78,11 @@ export function ReadMoreClamp({
       >
         <p
           ref={contentRef}
-          className={`text-[15px] md:text-[16px] leading-[1.72] text-muted ${
-            shouldJustify ? 'prose-justified' : ''
-          }`}
+          className={`${
+            compact
+              ? 'text-[13.5px] leading-[1.62]'
+              : 'text-[15px] md:text-[16px] leading-[1.72]'
+          } text-muted ${shouldJustify ? 'prose-justified' : ''}`}
         >
           <TextWithAnchor text={text} anchor={anchor} href={anchorHref} />
         </p>
@@ -88,7 +91,7 @@ export function ReadMoreClamp({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-gold hover:text-goldLight transition-colors focus:outline-none group"
+          className="mt-1.5 inline-flex items-center gap-1 text-[12.5px] font-semibold text-gold hover:text-goldLight transition-colors focus:outline-none group"
           aria-expanded={expanded}
         >
           <span>{expanded ? 'Show less' : 'Read more'}</span>
@@ -384,7 +387,7 @@ export function PaginatedTable({
   };
 
   return (
-    <div className={className}>
+    <div data-reveal-item className={className}>
       {filters ? (
         <MirageScrollTrack fadeFrom={fadeFrom} className="mb-4">
           {filters.map((f) => {

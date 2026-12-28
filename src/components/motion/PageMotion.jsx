@@ -216,7 +216,8 @@ export default function PageMotion({ children }) {
                 animatedSet.has(el) ||
                 (heroSection && heroSection.contains(el)) ||
                 el.closest('[data-reveal-grid]') ||
-                el.closest('[data-slide-x]')
+                el.closest('[data-slide-x]') ||
+                (el.parentElement && el.parentElement.closest('[data-reveal-item]'))
               ) {
                 return;
               }

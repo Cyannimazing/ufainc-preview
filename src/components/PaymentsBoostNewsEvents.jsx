@@ -450,9 +450,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
                   STEP {step.num}
                 </div>
                 <h4 className="mt-1.5 text-[15px] font-bold text-ink">{step.head}</h4>
-                <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                  {step.desc}
-                </p>
+                <ReadMoreClamp text={step.desc} compact className="mt-2" />
               </div>
             ))}
           </div>
@@ -547,9 +545,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
                     <h4 className="mt-3 text-[16px] font-bold text-ink leading-snug">
                       {story.head}
                     </h4>
-                    <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                      {story.desc}
-                    </p>
+                    <ReadMoreClamp text={story.desc} compact className="mt-2" />
                   </div>
                 </article>
               );
@@ -666,9 +662,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
           >
             {s8.h2Events}
           </h2>
-          <p className="mt-4 text-[15.5px] leading-[1.75] text-muted prose-justified">
-            {s8.eventsIntro}
-          </p>
+          <ReadMoreClamp text={s8.eventsIntro} className="mt-4" />
 
           <h3 className="mt-10 text-[22px] sm:text-[25px] font-bold text-ink">
             {s8.h3Featured}
@@ -745,9 +739,7 @@ export default function PaymentsBoostNewsEvents({ data }) {
                       {b.stat}
                     </div>
                     <h3 className="mt-3 text-[16px] font-bold text-ink">{item.head}</h3>
-                    <p className="mt-2 text-[13.5px] leading-[1.62] text-muted prose-justified">
-                      {item.desc}
-                    </p>
+                    <ReadMoreClamp text={item.desc} compact className="mt-2" />
                   </SpotlightCard>
                 );
               })}

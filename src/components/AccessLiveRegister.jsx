@@ -110,9 +110,7 @@ export default function AccessLiveRegister({ data }) {
               >
                 How can Users <span className="text-gold-metallic">Access Ufa?</span>
               </h2>
-              <p className="mt-4 text-[15px] sm:text-[15.5px] leading-[1.75] text-muted prose-justified">
-                {s2.intro}
-              </p>
+              <ReadMoreClamp text={s2.intro} className="mt-4" />
 
               {/* Inline Channel Pills (exact Figma Part A - zero nested cards) */}
               <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -284,7 +282,7 @@ export default function AccessLiveRegister({ data }) {
                     />
                     <h4 className="text-[14.5px] font-bold text-ink">{item.head}</h4>
                   </div>
-                  <ReadMoreClamp text={item.desc} className="mt-2" />
+                  <ReadMoreClamp text={item.desc} compact className="mt-2" />
                 </div>
               );
             })}
@@ -292,39 +290,75 @@ export default function AccessLiveRegister({ data }) {
         </div>
       </section>
 
-      {/* SECTION 02B: APPLE-STYLE 3-COLUMN EQUAL-HEIGHT MOBILE APP CENTERPIECE & 7-STEP INSTALLATION */}
+      {/* SECTION 02B: EXACT 1-TO-1 APPROVED FIGMA 3-COLUMN MOBILE APP HARDWARE STAGE & 7-STEP INSTALLATION */}
       <section id="app-showcase" className="bg-plum border-b border-hairline py-16 sm:py-20">
         <div className="max-w-editorial mx-auto px-5 sm:px-8 lg:px-12">
-          <SectionKicker icon={Smartphone} label="OFFICIAL ANDROID & IOS APPLICATION" />
-
           <div
             data-reveal-grid
-            className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-center"
           >
-            <div className="lg:col-span-4 flex flex-col justify-between surface-card rounded-2xl p-6">
-              <div>
-                <h3 className="text-[22px] font-bold text-ink">{s2.h3AppWork}</h3>
-                <ReadMoreClamp text={s2.appWorkBody} className="mt-3.5" />
+            {/* Left Column (Open, zero outer box): H3 App Work + 3 Hairline Capabilities + 2 Direct Download CTAs */}
+            <div className="lg:col-span-4 flex flex-col">
+              <SectionKicker icon={Smartphone} label="OFFICIAL ANDROID & IOS APPLICATION" />
+              <h3 className="mt-3 text-[22px] sm:text-[25px] font-bold text-ink leading-snug">
+                {s2.h3AppWork}
+              </h3>
+              <ReadMoreClamp text={s2.appWorkBody} className="mt-3.5" />
+
+              <div className="mt-6 border-t border-hairline divide-y divide-hairline/80 text-[13px]">
+                <div className="py-3 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 font-semibold text-ink shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
+                    Account Login
+                  </span>
+                  <span className="text-muted text-right">Same username &amp; password as browser</span>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 font-semibold text-ink shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
+                    Wallet &amp; History
+                  </span>
+                  <span className="text-muted text-right">Shared balance, deposits &amp; betting log</span>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 font-semibold text-ink shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-coral" />
+                    Live Access
+                  </span>
+                  <span className="text-muted text-right">Sports, live football &amp; casino one tap away</span>
+                </div>
               </div>
-              <div className="mt-6 pt-5 border-t border-hairline space-y-3">
-                <div className="flex items-start gap-2.5 text-[13.5px]">
-                  <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold text-ink">Account Login: </span>
-                    <span className="text-muted">Same username and password as browser</span>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5 text-[13.5px]">
-                  <CheckCircle2 className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold text-ink">Wallet &amp; History: </span>
-                    <span className="text-muted">Shared balance, deposits, and betting log</span>
-                  </div>
-                </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-3">
+                <a
+                  href="#app-steps"
+                  className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-gold-metallic text-obsidian font-bold text-[14px] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-gold/20"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Download className="w-4 h-4" />
+                    Download Android APK
+                  </span>
+                  <span className="text-[10.5px] uppercase tracking-wider opacity-85">
+                    OFFICIAL UFAINC.
+                  </span>
+                </a>
+                <a
+                  href="#app-steps"
+                  className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-amethystHi border border-hairlineHi text-ink font-semibold text-[14px] hover:border-gold/55 hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Smartphone className="w-4 h-4 text-gold" />
+                    Install iOS App
+                  </span>
+                  <span className="text-[10.5px] uppercase tracking-wider text-dim">
+                    APP STORE / LINK
+                  </span>
+                </a>
               </div>
             </div>
 
-            <div className="lg:col-span-4 relative rounded-2xl overflow-hidden border border-gold/35 bg-obsidian min-h-[360px] flex flex-col justify-between p-5 group">
+            {/* Center Column: Tall Titanium Smartphone Monolith */}
+            <div className="lg:col-span-4 relative rounded-2xl overflow-hidden border border-gold/35 bg-obsidian min-h-[480px] sm:min-h-[520px] flex flex-col justify-between p-5 group">
               <img
                 src="/images/mobile-app.jpg"
                 alt="Ufa official Android and iOS mobile app handset"
@@ -341,123 +375,93 @@ export default function AccessLiveRegister({ data }) {
               </div>
             </div>
 
-            <div className="lg:col-span-4 flex flex-col justify-between surface-card rounded-2xl p-6">
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
-                  DIRECT INSTALLATION &amp; VERIFICATION
-                </div>
-                <div className="mt-4 grid grid-cols-1 gap-3">
-                  <a
-                    href="#app-steps"
-                    className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-gold-metallic text-obsidian font-bold text-[14px] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Download className="w-4 h-4" />
-                      Download Android APK
-                    </span>
-                    <span className="text-[10.5px] uppercase tracking-wider opacity-85">
-                      OFFICIAL UFAINC.
-                    </span>
-                  </a>
-                  <a
-                    href="#app-steps"
-                    className="flex items-center justify-between px-4 py-3.5 rounded-xl bg-amethystHi border border-hairlineHi text-ink font-semibold text-[14px] hover:border-gold/55 hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Smartphone className="w-4 h-4 text-gold" />
-                      Install iOS App
-                    </span>
-                    <span className="text-[10.5px] uppercase tracking-wider text-dim">
-                      APP STORE / LINK
-                    </span>
-                  </a>
-                </div>
-              </div>
+            {/* Right Column (Open, zero outer box): H3 Download Guide + H4 App Safety Clamped Card */}
+            <div className="lg:col-span-4 flex flex-col">
+              <SectionKicker icon={Download} label="DIRECT INSTALLATION & VERIFICATION" tone="coral" />
+              <h3 className="mt-3 text-[22px] sm:text-[25px] font-bold text-ink leading-snug">
+                {s2.h3AppDownload}
+              </h3>
+              <ReadMoreClamp text={s2.appDownloadIntro} className="mt-3.5" />
 
-              <div className="mt-6 pt-5 border-t border-gold/30">
+              <div className="mt-6 surface-card rounded-2xl p-5 border-gold/35">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-[15.5px] font-bold text-ink flex items-center gap-2">
+                  <h4 className="text-[15px] font-bold text-ink flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
                     <span>{s2.h4AppSafe}</span>
                   </h4>
-                  <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold/15 text-goldLight border border-gold/40">
+                  <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-obsidian text-goldLight border border-gold/40">
                     OTP VERIFIED
                   </span>
                 </div>
-                <p className="mt-2.5 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                  {s2.appSafeBody}
-                </p>
+                <ReadMoreClamp text={s2.appSafeBody} compact className="mt-2.5" />
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="px-2.5 py-1 rounded-lg bg-obsidian border border-gold/40 text-[11px] font-semibold text-goldLight">
+                    ✓ Official Ufainc. Only
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-obsidian border border-hairlineHi text-[11px] font-semibold text-goldLight">
+                    ✓ Zero Chat Passwords
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          <SectionDivider className="my-14" />
+          <SectionDivider className="my-12" />
 
-          <div id="app-steps">
-            <h3 data-mask-heading className="text-[22px] sm:text-[26px] font-bold text-ink">
-              {s2.h3AppDownload}
-            </h3>
-            <ReadMoreClamp text={s2.appDownloadIntro} className="mt-3" />
-
-            {/* EXACT 1-TO-1 FIGMA CONNECTED 7-STEP TIMELINE: Row 1 (01-04) + Full-Width Row 2 (05-07) with ZERO blank 4th column! */}
-            <div className="mt-9 space-y-8">
+          {/* EXACT 1-TO-1 FIGMA CONNECTED 7-STEP TIMELINE: Row 1 (01-04) + Full-Width Row 2 (05-07) */}
+          <div id="app-steps" className="space-y-8">
+            <div
+              data-reveal-grid
+              className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            >
               <div
-                data-reveal-grid
-                className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className="hidden lg:block absolute top-4 left-4 right-4 h-px bg-gradient-to-r from-gold/70 via-gold/40 to-gold/20"
-                />
-                {s2.appDownloadSteps.slice(0, 4).map((step, i) => (
-                  <div key={step.num} className="relative flex flex-col">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span
-                        className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-[11.5px] font-bold ${
-                          i === 0
-                            ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/25'
-                            : 'bg-amethystHi border border-gold/50 text-gold'
-                        }`}
-                      >
-                        {step.num}
-                      </span>
-                      <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
-                        STEP {step.num}
-                      </span>
-                    </div>
-                    <h4 className="text-[15.5px] font-bold text-ink">{step.head}</h4>
-                    <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                      {step.desc}
-                    </p>
+                aria-hidden="true"
+                className="hidden lg:block absolute top-4 left-4 right-4 h-px bg-gradient-to-r from-gold/70 via-gold/40 to-gold/20"
+              />
+              {s2.appDownloadSteps.slice(0, 4).map((step, i) => (
+                <div key={step.num} className="relative flex flex-col">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span
+                      className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-[11.5px] font-bold ${
+                        i === 0
+                          ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/25'
+                          : 'bg-amethystHi border border-gold/50 text-gold'
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">
+                      STEP {step.num}
+                    </span>
                   </div>
-                ))}
-              </div>
+                  <h4 className="text-[15.5px] font-bold text-ink">{step.head}</h4>
+                  <ReadMoreClamp text={step.desc} compact className="mt-2" />
+                </div>
+              ))}
+            </div>
 
+            <div
+              data-reveal-grid
+              className="relative grid grid-cols-1 sm:grid-cols-3 gap-6"
+            >
               <div
-                data-reveal-grid
-                className="relative grid grid-cols-1 sm:grid-cols-3 gap-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute top-4 left-4 right-4 h-px bg-gradient-to-r from-coral/60 via-gold/45 to-gold/20"
-                />
-                {s2.appDownloadSteps.slice(4, 7).map((step) => (
-                  <div key={step.num} className="relative flex flex-col">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="relative z-10 w-8 h-8 rounded-full bg-amethystHi border border-coral/50 text-coral flex items-center justify-center text-[11.5px] font-bold">
-                        {step.num}
-                      </span>
-                      <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-coral">
-                        STEP {step.num}
-                      </span>
-                    </div>
-                    <h4 className="text-[15.5px] font-bold text-ink">{step.head}</h4>
-                    <p className="mt-2 text-[13.5px] leading-[1.65] text-muted prose-justified">
-                      {step.desc}
-                    </p>
+                aria-hidden="true"
+                className="hidden sm:block absolute top-4 left-4 right-4 h-px bg-gradient-to-r from-coral/60 via-gold/45 to-gold/20"
+              />
+              {s2.appDownloadSteps.slice(4, 7).map((step) => (
+                <div key={step.num} className="relative flex flex-col">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="relative z-10 w-8 h-8 rounded-full bg-amethystHi border border-coral/50 text-coral flex items-center justify-center text-[11.5px] font-bold">
+                      {step.num}
+                    </span>
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-coral">
+                      STEP {step.num}
+                    </span>
                   </div>
-                ))}
-              </div>
+                  <h4 className="text-[15.5px] font-bold text-ink">{step.head}</h4>
+                  <ReadMoreClamp text={step.desc} compact className="mt-2" />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -661,9 +665,7 @@ export default function AccessLiveRegister({ data }) {
           >
             {s4.h2}
           </h2>
-          <p className="mt-4 text-[15.5px] leading-[1.75] text-muted prose-justified">
-            {s4.intro}
-          </p>
+          <ReadMoreClamp text={s4.intro} className="mt-4" />
 
           {/* Masked SMS OTP Verification Console */}
           <div
@@ -847,9 +849,7 @@ export default function AccessLiveRegister({ data }) {
                         {LANG_CARD_COUNTS[i]}
                       </span>
                       <h4 className="mt-2.5 text-[15.5px] font-bold text-ink">{group.head}</h4>
-                      <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
-                        {group.desc}
-                      </p>
+                      <ReadMoreClamp text={group.desc} compact className="mt-2" />
                     </div>
                   );
                 })}
@@ -877,9 +877,7 @@ export default function AccessLiveRegister({ data }) {
                         {LANG_CARD_COUNTS[cardIndex]}
                       </span>
                       <h4 className="mt-2.5 text-[15.5px] font-bold text-ink">{group.head}</h4>
-                      <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
-                        {group.desc}
-                      </p>
+                      <ReadMoreClamp text={group.desc} compact className="mt-2" />
                     </div>
                   );
                 })}

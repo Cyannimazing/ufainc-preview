@@ -136,7 +136,7 @@ test('All 10 studio artwork & transparent logo assets exist in public/images', (
     'sports-arena.jpg',
     'casino-stage.jpg',
     'slots-stage.jpg',
-    'mobile-bet-phone.jpg',
+    'mobile-bet-phone.png',
   ];
   for (const img of requiredImages) {
     assert.equal(

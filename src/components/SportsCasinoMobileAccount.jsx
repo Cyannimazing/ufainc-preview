@@ -194,9 +194,7 @@ export default function SportsCasinoMobileAccount({ data }) {
             >
               Which <span className="text-gold-metallic">Sports</span> can Users Bet on Through Ufa?
             </h2>
-            <p className="mt-4 max-w-4xl text-[15.5px] leading-[1.75] text-muted prose-justified">
-              {s9.intro}
-            </p>
+            <ReadMoreClamp text={s9.intro} className="mt-4 max-w-4xl" />
           </div>
         </div>
 
@@ -322,13 +320,12 @@ export default function SportsCasinoMobileAccount({ data }) {
           <h3 data-mask-heading className="text-[22px] sm:text-[26px] font-bold text-ink">
             {s9.h3Tournaments}
           </h3>
-          <p className="mt-3 text-[15px] leading-[1.72] text-muted prose-justified">
-            <TextWithAnchor
-              text={s9.tournamentsIntro}
-              anchor={s9.tournamentsAnchor}
-              href="#sports"
-            />
-          </p>
+          <ReadMoreClamp
+            text={s9.tournamentsIntro}
+            anchor={s9.tournamentsAnchor}
+            anchorHref="#sports"
+            className="mt-3"
+          />
           <DataTable
             headers={s9.tournamentsHeaders}
             rows={s9.tournamentsRows}
@@ -384,9 +381,13 @@ export default function SportsCasinoMobileAccount({ data }) {
             >
               Which <span className="text-gold-metallic">Casino Games</span> are Available on Ufa?
             </h2>
-            <p className="mt-4 max-w-3xl mx-auto text-[15.5px] leading-[1.75] text-muted">
-              <TextWithAnchor text={s10.intro} anchor={s10.casinoAnchor} href="#casino" />
-            </p>
+            <ReadMoreClamp
+              text={s10.intro}
+              anchor={s10.casinoAnchor}
+              anchorHref="#casino"
+              justified={false}
+              className="mt-4 max-w-3xl mx-auto"
+            />
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5">
               {[
@@ -577,50 +578,67 @@ export default function SportsCasinoMobileAccount({ data }) {
           >
             {s11.h2}
           </h2>
-          <p className="mt-4 text-[15.5px] leading-[1.75] text-muted prose-justified">
-            {s11.intro}
-          </p>
+          <ReadMoreClamp text={s11.intro} className="mt-4" />
 
-          {/* EXACT 1-TO-1 FIGMA 3-COLUMN MOBILE SHOWCASE: Titanium iPhone | 7-Step Rail | Bet Types w/ Mini Diagrams */}
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Col 1: Literal Photorealistic Titanium iPhone Studio Render */}
-            <div data-slide-x="left" className="lg:col-span-4 flex">
-              <div className="w-full rounded-3xl overflow-hidden border border-gold/35 bg-aubergine shadow-2xl shadow-black/60 flex items-center justify-center group">
-                <img
-                  src="/images/mobile-bet-phone.jpg"
-                  alt="Ufa flagship titanium smartphone displaying Hull City vs Leeds United and Bet Boost 7.56x slip"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
+          {/* EXACT 1-TO-1 APPROVED FIGMA 3-COLUMN MOBILE SHOWCASE: Pure Transparent Titanium iPhone | Evenly Spaced 01-07 Connected Rail | Bet Types w/ Mini Diagrams */}
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Col 1: Pure Floating Transparent Titanium Smartphone (ZERO stand, ZERO bg, ZERO box border, 100% verbatim doc copy!) */}
+            <div
+              data-slide-x="left"
+              className="lg:col-span-4 flex items-center justify-center py-2"
+            >
+              <img
+                src="/images/mobile-bet-phone.png"
+                alt="Ufa brushed-gold titanium smartphone displaying Hull City vs Leeds United and Bet Boost 7.56 slip"
+                className="w-full max-w-[330px] sm:max-w-[360px] lg:max-w-[380px] h-auto object-contain drop-shadow-[0_28px_48px_rgba(4,2,12,0.72)] transition-transform duration-700 ease-out hover:-translate-y-1.5"
+              />
             </div>
 
-            {/* Col 2: 7-Step Connected Milestone Rail */}
+            {/* Col 2: Evenly Distributed 7-Step Connected Milestone Rail (ZERO blank gap!) */}
             <div className="lg:col-span-4 flex flex-col">
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-coral mb-4">
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-coral mb-5">
                 7-STEP MOBILE BETTING WORKFLOW
               </div>
-              <div data-reveal-grid className="space-y-3.5 flex-1">
-                {s11.steps.map((step, i) => (
-                  <div key={step.num} className="flex items-start gap-3.5">
-                    <span
-                      className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold ${
-                        i === 0
-                          ? 'bg-gold-metallic text-obsidian'
-                          : 'bg-amethystHi border border-hairlineHi text-goldLight'
-                      }`}
+              <div data-reveal-grid className="flex-1 flex flex-col justify-between">
+                {s11.steps.map((step, i) => {
+                  const isLast = i === s11.steps.length - 1;
+                  return (
+                    <div
+                      key={step.num}
+                      className={`relative flex items-stretch gap-4 ${isLast ? '' : 'flex-1'}`}
                     >
-                      {step.num}
-                    </span>
-                    <div className="pb-2">
-                      <h3 className="text-[14.5px] font-bold text-ink leading-snug">
-                        {step.head}
-                      </h3>
-                      <p className="mt-1 text-[13px] leading-[1.58] text-muted prose-justified">
-                        {step.desc}
-                      </p>
+                      <div className="flex flex-col items-center shrink-0">
+                        <span
+                          className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                            i === 0
+                              ? 'bg-gold-metallic text-obsidian shadow-md shadow-gold/25'
+                              : 'bg-amethystHi border border-hairlineHi text-goldLight'
+                          }`}
+                        >
+                          {step.num}
+                        </span>
+                        {!isLast ? (
+                          <span
+                            aria-hidden="true"
+                            className={`w-[2px] flex-1 min-h-[28px] ${
+                              i === 0
+                                ? 'bg-gradient-to-b from-coral to-hairlineHi'
+                                : 'bg-hairlineHi'
+                            }`}
+                          />
+                        ) : null}
+                      </div>
+                      <div className={isLast ? 'pb-0' : 'pb-6'}>
+                        <h3 className="text-[14.5px] font-bold text-ink leading-snug">
+                          {step.head}
+                        </h3>
+                        <p className="mt-1 text-[13px] leading-[1.58] text-muted prose-justified">
+                          {step.desc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -629,9 +647,7 @@ export default function SportsCasinoMobileAccount({ data }) {
               <h3 className="text-[20px] sm:text-[22px] font-bold text-ink">
                 {s11.h3Types}
               </h3>
-              <p className="mt-2 text-[13.5px] leading-[1.62] text-muted prose-justified">
-                {s11.typesIntro}
-              </p>
+              <ReadMoreClamp text={s11.typesIntro} compact className="mt-2" />
 
               <div data-reveal-grid className="mt-4 space-y-3 flex-1">
                 {s11.types.map((t, i) => {
@@ -799,9 +815,7 @@ export default function SportsCasinoMobileAccount({ data }) {
           >
             {s12.h2}
           </h2>
-          <p className="mt-4 text-[15.5px] leading-[1.75] text-muted prose-justified">
-            {s12.intro}
-          </p>
+          <ReadMoreClamp text={s12.intro} className="mt-4" />
 
           <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div data-slide-x="left" className="lg:col-span-5">
@@ -894,9 +908,7 @@ export default function SportsCasinoMobileAccount({ data }) {
                     </span>
                     <h3 className="text-[15px] font-bold text-ink">{step.head}</h3>
                   </div>
-                  <p className="mt-2 text-[13.5px] leading-[1.62] text-muted prose-justified">
-                    {step.desc}
-                  </p>
+                  <ReadMoreClamp text={step.desc} compact className="mt-2" />
                 </div>
               ))}
             </div>
@@ -1062,9 +1074,7 @@ export default function SportsCasinoMobileAccount({ data }) {
                 >
                   {s12.h3Responsible}
                 </h3>
-                <p className="mt-3 text-[15px] leading-[1.72] text-muted prose-justified">
-                  {s12.respIntro}
-                </p>
+                <ReadMoreClamp text={s12.respIntro} className="mt-3" />
               </div>
 
               <div data-slide-x className="lg:col-span-5">
@@ -1135,9 +1145,7 @@ export default function SportsCasinoMobileAccount({ data }) {
                       </span>
                     </div>
                     <h4 className="mt-3.5 text-[15.5px] font-bold text-ink">{item.head}</h4>
-                    <p className="mt-2 text-[13px] leading-[1.62] text-muted prose-justified">
-                      {item.desc}
-                    </p>
+                    <ReadMoreClamp text={item.desc} compact className="mt-2" />
                   </div>
                 );
               })}

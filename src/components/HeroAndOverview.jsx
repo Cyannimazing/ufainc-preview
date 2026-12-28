@@ -437,57 +437,46 @@ export default function HeroAndOverview({ data }) {
           </div>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <div data-slide-x="left" className="lg:col-span-5 flex">
+            <div data-slide-x="left" className="lg:col-span-4 flex">
               <div className="w-full foil-shimmer rounded-2xl p-6 sm:p-7 border border-gold/45 bg-gradient-to-br from-[#291C4A]/95 via-[#1B1134]/95 to-[#0E091A]/95 shadow-2xl shadow-black/50 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <img
                       src="/images/ufa-logo.png"
                       alt="Ufa VIP emblem"
-                      className="h-9 w-auto object-contain"
+                      className="h-7 w-auto object-contain"
                     />
-                    <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.14em] bg-gold-metallic text-obsidian">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.14em] bg-gold-metallic text-obsidian">
                       INVITATION TIER
                     </span>
                   </div>
-                  <div className="mt-6 text-[22px] font-extrabold text-ink">UFA VIP Member</div>
-                  <p className="mt-2 text-[14px] leading-[1.68] text-muted">
-                    Direct invitation privileges for verified 18+ members with a personal account manager, higher betting limits, special bonuses, personalized cashback, and faster withdrawals.
+                  <div className="mt-5 text-[21px] font-extrabold text-ink">UFA VIP Member</div>
+                  <p className="mt-2 text-[13.5px] leading-[1.65] text-muted">
+                    Direct invitation privileges for verified 18+ members with personal account manager &amp; priority withdrawals.
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-gold/25 grid grid-cols-2 gap-4 text-[12px]">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
-                      ACCOUNT MANAGER
+                <div className="mt-6 pt-4 border-t border-gold/25 divide-y divide-hairline/70 text-[12.5px]">
+                  {[
+                    { k: 'SERIAL', v: 'UFA · VIP · 2009', tone: 'text-goldLight' },
+                    { k: 'ACCOUNT MANAGER', v: 'Personal VIP Desk', tone: 'text-gold' },
+                    { k: 'BET BOOST MAX', v: '20,000 baht', tone: 'text-ink' },
+                    { k: 'WITHDRAWALS', v: 'Priority VIP Queue', tone: 'text-coral' },
+                  ].map((row) => (
+                    <div key={row.k} className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-dim">
+                        {row.k}
+                      </span>
+                      <span className={`font-semibold ${row.tone}`}>{row.v}</span>
                     </div>
-                    <div className="mt-0.5 font-semibold text-goldLight">Personal VIP Desk</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
-                      BET BOOST MAX
-                    </div>
-                    <div className="mt-0.5 font-semibold text-goldLight">20,000 baht</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
-                      WITHDRAWALS
-                    </div>
-                    <div className="mt-0.5 font-semibold text-coral">Faster VIP Queue</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.12em] text-dim">
-                      QUALIFICATION
-                    </div>
-                    <div className="mt-0.5 font-semibold text-ink">Verified 18+ Invite</div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
 
             <div
               data-reveal-grid
-              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7"
+              className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7"
             >
               {s1.vipItems.map((item) => (
                 <div key={item.head} className="pt-4 border-t border-gold/40">
@@ -495,9 +484,7 @@ export default function HeroAndOverview({ data }) {
                     <Crown className="w-4 h-4 text-gold shrink-0" />
                     <h4 className="text-[15.5px] font-bold text-ink">{item.head}</h4>
                   </div>
-                  <p className="mt-2 text-[14px] leading-[1.65] text-muted prose-justified">
-                    {item.desc}
-                  </p>
+                  <ReadMoreClamp text={item.desc} compact className="mt-2" />
                 </div>
               ))}
             </div>
